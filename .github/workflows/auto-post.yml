@@ -1,0 +1,85 @@
+name: 자동 글 생성 및 Blogger 업로드
+
+on:
+  schedule:
+    # 매일 한국 시간 오전 9시 (UTC 00:00). 바꾸려면 cron 값을 수정하세요.
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+    inputs:
+      blogs:
+        description: "처리할 블로그 (공백으로 구분)"
+        default: "ko en"
+      count:
+        description: "블로그당 새로 만들 글 수"
+        default: "1"
+      publish_mode:
+        description: "draft = Blogger 임시저장(기본), live = 바로 공개"
+        type: choice
+        options: [draft, live]
+        default: draft
+
+permissions:
+  contents: write
+
+concurrency:
+  group: auto-post
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+      GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+      GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+      BLOGGER_BLOG_ID_KO: ${{ secrets.BLOGGER_BLOG_ID_KO }}
+      BLOGGER_BLOG_ID_EN: ${{ secrets.BLOGGER_BLOG_ID_EN }}
+      # 수동 실행 값 > 저장소 변수(Settings → Variables) PUBLISH_MODE > 기본값 draft
+      PUBLISH_MODE: ${{ inputs.publish_mode || vars.PUBLISH_MODE || 'draft' }}
+      BLOGS: ${{ inputs.blogs || vars.BLOGS || 'ko en' }}
+      COUNT: ${{ inputs.count || vars.POSTS_PER_RUN || '1' }}
+      CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL || 'claude-opus-5-5' }}
+      CLAUDE_EFFORT: ${{ vars.CLAUDE_EFFORT || 'high' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: 글 생성 (Claude)
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::warning::ANTHROPIC_API_KEY 시크릿이 없어 글 생성을 건너뜁니다. README 를 참고해 등록하세요."
+            exit 0
+          fi
+          for blog in $BLOGS; do
+            python -m scripts.generate --blog "$blog" --count "$COUNT"
+          done
+
+      - name: Blogger 업로드
+        run: |
+          if [ -z "$GOOGLE_REFRESH_TOKEN" ]; then
+            echo "::warning::Google 인증 시크릿이 없어 업로드를 건너뜁니다. 초안은 drafts/ 에 저장됩니다."
+            exit 0
+          fi
+          for blog in $BLOGS; do
+            python -m scripts.publish --blog "$blog"
+          done
+
+      - name: 초안 저장소에 커밋
+        if: always()
+        run: |
+          git config user.name "blogmaker-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add drafts
+          if git diff --cached --quiet; then
+            echo "변경된 초안 없음"
+          else
+            git commit -m "chore: 자동 생성 글 $(date -u +%Y-%m-%d)"
+            git push
+          fi

@@ -155,3 +155,8 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# Blogmaker: Google OAuth 클라이언트 파일과 토큰은 절대 커밋하지 않습니다
+client_secret*.json
+token*.json
+.env

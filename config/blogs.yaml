@@ -1,0 +1,16 @@
+# 블로그별 설정. blog_id_env 에 적힌 이름의 GitHub Secret 에 실제 Blogger 블로그 ID 를 넣으세요.
+blogs:
+  ko:
+    language: ko
+    blog_id_env: BLOGGER_BLOG_ID_KO
+    topics_file: topics/ko.txt
+    drafts_dir: drafts/ko
+    audience: "한국어를 쓰는 일반 독자"
+    min_chars: 2500        # 본문 최소 글자 수 (품질 기준)
+  en:
+    language: en
+    blog_id_env: BLOGGER_BLOG_ID_EN
+    topics_file: topics/en.txt
+    drafts_dir: drafts/en
+    audience: "English-speaking general readers"
+    min_chars: 5000
