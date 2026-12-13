@@ -51,14 +51,3 @@ class Draft:
 def list_drafts(drafts_dir: Path) -> list[Draft]:
     return [Draft.load(p) for p in sorted(drafts_dir.glob("*.md"))]
 
-
-def parse_topics(topics_file: Path) -> list[tuple[str, str]]:
-    """topics 파일을 (주제, 추가 지시) 목록으로 읽습니다."""
-    topics = []
-    for line in topics_file.read_text(encoding="utf-8").splitlines():
-        line = line.strip()
-        if not line or line.startswith("#"):
-            continue
-        topic, _, notes = line.partition("|")
-        topics.append((topic.strip(), notes.strip()))
-    return topics

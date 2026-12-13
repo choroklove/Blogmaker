@@ -1,35 +1,37 @@
 # Blogmaker
 
-Claude 로 블로그 글 초안을 만들고, Google Blogger 에 자동으로 올리는 도구입니다.
-한국어 블로그와 영어 블로그 두 개를 동시에 운영하고, AdSense 로 수익화하는 것을 목표로 합니다.
+Claude 구독만으로 블로그 글을 매일 쓰고, Google Blogger 에 자동으로 올리는 도구입니다.
+한국어 블로그와 영어 블로그 두 개를 운영하고, AdSense 로 수익화하는 것을 목표로 합니다.
+**Claude API 키는 필요 없습니다.**
 
-- **글 생성**: Claude API (`claude-opus-5-5`)
-- **발행**: Blogger API v3 (기본값은 **임시저장**, 직접 검토 후 게시)
-- **자동 실행**: GitHub Actions 로 매일 오전 9시(한국 시간)
+- **글 작성**: Claude 프로젝트의 매일 예약 작업 (오전 8시 43분, 한국 시간)
+  구글 트렌드 확인 → 주제 목록을 구글 드라이브에 저장 → 사실 확인 후 글 작성 → GitHub PR 로 올림
+- **발행**: PR 을 병합(merge)하면 GitHub Actions 가 Blogger 에 **임시저장**으로 올림
+- **검토**: Blogger 관리 화면에서 읽고 직접 **게시**
 - **이전 대비**: 발행 부분이 분리되어 있어, 나중에 WordPress 로 옮길 때 `scripts/publishers/` 에 발행기만 추가하면 됩니다.
 
 ## 폴더 구조
 
 ```
-topics/            주제 목록 (ko.txt, en.txt) — 한 줄에 주제 하나
-drafts/ko, en/     Claude 가 만든 글 (Markdown + 머리말). 업로드 상태도 여기에 기록
-config/blogs.yaml  블로그별 설정 (언어, 최소 글자 수, 블로그 ID 시크릿 이름)
+docs/writing-guide.md  매일 예약 작업이 따르는 글쓰기 규칙 (고치면 다음 날부터 반영)
+config/blogs.yaml      블로그별 설정 (구글 트렌드 국가, 하루 글 수, 최소 글자 수, 블로그 ID 시크릿 이름)
+topics/ko.txt, en.txt  (선택) 직접 쓰고 싶은 주제. 트렌드보다 먼저 씀
+drafts/ko, en/         작성된 글 (Markdown + 머리말). 업로드 상태도 여기에 기록
 scripts/
-  generate.py      주제 → 글 초안 생성
-  publish.py       초안 → Blogger 업로드
-  publishers/      발행 플랫폼 (현재 blogger.py)
-  get_refresh_token.py  Google 인증 토큰을 받는 1회용 도우미
-.github/workflows/auto-post.yml   매일 자동 실행
+  publish.py           초안 → Blogger 업로드
+  publishers/          발행 플랫폼 (현재 blogger.py)
+  get_refresh_token.py Google 인증 토큰을 받는 1회용 도우미
+.github/workflows/publish.yml   main 에 글이 들어오면 Blogger 업로드
 ```
 
 ## 동작 흐름
 
-1. `topics/ko.txt`, `topics/en.txt` 에서 아직 글이 없는 주제를 순서대로 고릅니다.
-2. Claude 가 제목, 요약, 라벨, 본문을 작성해 `drafts/<언어>/날짜-제목.md` 로 저장합니다 (`status: draft`).
-   본문이 `config/blogs.yaml` 의 `min_chars` 보다 짧으면 `status: needs_review` 로 저장되고 업로드되지 않습니다.
-3. `status: draft` 인 글을 Blogger 에 **임시저장**으로 올리고, 상태를 `uploaded_draft` 로 바꿉니다.
-4. 바뀐 초안 파일을 저장소에 자동 커밋합니다.
-5. 여러분은 Blogger 관리 화면에서 글을 읽고, 필요하면 고친 뒤 **게시**를 누르면 됩니다.
+1. 매일 아침 Claude 예약 작업이 실행됩니다.
+2. 구글 트렌드(한국 블로그는 대한민국, 영어 블로그는 미국, 지난 7일)에서 글로 쓸 만한 주제를 블로그마다 3개 고릅니다. `topics/*.txt` 에 적어 둔 주제가 있으면 그것부터 씁니다.
+3. 고른 주제와 선정 이유를 구글 드라이브 문서로 저장합니다.
+4. 주제마다 기사로 사실을 확인한 뒤 글을 써서 `drafts/` 에 넣고, GitHub 에 PR 을 엽니다.
+5. Kim 님이 PR 을 병합하면 GitHub Actions 가 `status: draft` 글을 Blogger 에 **임시저장**으로 올리고, 상태를 `uploaded_draft` 로 바꿉니다.
+6. Blogger 관리 화면에서 글을 읽고, 필요하면 고친 뒤 **게시**를 누릅니다.
 
 ---
 
@@ -44,16 +46,7 @@ scripts/
 3. 각 블로그의 **설정 → 기본 → 언어**를 각각 한국어 / English 로 맞춥니다.
 4. **블로그 ID 확인**: 블로그 관리 화면 주소창을 보면 `https://www.blogger.com/blog/posts/1234567890123456789` 처럼 숫자가 있습니다. 이 숫자가 블로그 ID 입니다. 두 블로그 모두 적어 두세요.
 
-### 2단계. Claude API 키 만들기
-
-1. https://platform.claude.com 에 가입/로그인합니다 (claude.ai 와는 별도 계정입니다).
-2. **Billing** 에서 결제 수단을 등록하고 크레딧을 충전합니다.
-3. **API Keys → Create Key** 로 키를 만들고 복사합니다 (`sk-ant-...`). 이 화면을 닫으면 다시 볼 수 없습니다.
-
-> 비용 감: 글 한 편(한국어 2,500자 / 영어 5,000자 이상)에 대략 수백 원 수준입니다. 실제 사용량은 콘솔의 Usage 화면에서 확인하세요.
-> 비용을 줄이고 싶으면 저장소 변수 `CLAUDE_EFFORT` 를 `medium` 으로 낮출 수 있습니다 (아래 '설정 바꾸기' 참고).
-
-### 3단계. Google Cloud 에서 OAuth 클라이언트 만들기
+### 2단계. Google Cloud 에서 OAuth 클라이언트 만들기
 
 1. https://console.cloud.google.com 에 같은 Google 계정으로 로그인하고, 상단에서 **새 프로젝트**를 만듭니다 (예: `blogmaker`).
 2. **API 및 서비스 → 라이브러리**에서 `Blogger API v3` 를 검색해 **사용 설정**을 누릅니다.
@@ -68,7 +61,7 @@ scripts/
    - 애플리케이션 유형: **데스크톱 앱**
    - 만든 뒤 **JSON 다운로드**를 눌러 `client_secret_....json` 파일을 받습니다.
 
-### 4단계. 리프레시 토큰 받기 (내 PC 에서 1회)
+### 3단계. 리프레시 토큰 받기 (내 PC 에서 1회)
 
 Python 3.10 이상이 설치된 PC 에서 저장소를 내려받은 폴더로 이동한 뒤:
 
@@ -87,36 +80,34 @@ GOOGLE_REFRESH_TOKEN  = ...
 
 `client_secret_*.json` 파일은 `.gitignore` 에 들어 있어 커밋되지 않지만, 저장소 폴더 밖에 보관하는 것을 권장합니다.
 
-### 5단계. GitHub Secrets 등록
+### 4단계. GitHub Secrets 등록
 
-GitHub 저장소 → **Settings → Secrets and variables → Actions → New repository secret** 에서 아래 6개를 등록합니다.
+GitHub 저장소 → **Settings → Secrets and variables → Actions → New repository secret** 에서 아래 5개를 등록합니다.
 
 | 이름 | 값 |
 |---|---|
-| `ANTHROPIC_API_KEY` | 2단계의 Claude API 키 |
-| `GOOGLE_CLIENT_ID` | 4단계 출력값 |
-| `GOOGLE_CLIENT_SECRET` | 4단계 출력값 |
-| `GOOGLE_REFRESH_TOKEN` | 4단계 출력값 |
+| `GOOGLE_CLIENT_ID` | 3단계 출력값 |
+| `GOOGLE_CLIENT_SECRET` | 3단계 출력값 |
+| `GOOGLE_REFRESH_TOKEN` | 3단계 출력값 |
 | `BLOGGER_BLOG_ID_KO` | 1단계의 한국어 블로그 ID |
 | `BLOGGER_BLOG_ID_EN` | 1단계의 영어 블로그 ID |
 
-시크릿이 아직 없으면 워크플로는 실패하지 않고 해당 단계를 건너뜁니다 (예: Claude 키만 넣으면 초안만 만들고 업로드는 건너뜀).
+시크릿이 아직 없으면 워크플로는 실패하지 않고 업로드만 건너뜁니다. 글은 `drafts/` 에 계속 쌓이고, 설정을 마친 뒤 한 번에 올라갑니다.
 
-### 6단계. 첫 실행
+### 5단계. 첫 업로드 확인
 
-1. `topics/ko.txt`, `topics/en.txt` 에 쓰고 싶은 주제를 한 줄씩 넣고 커밋합니다.
-2. GitHub 저장소 → **Actions → 자동 글 생성 및 Blogger 업로드 → Run workflow** 를 누릅니다.
-3. 끝나면 Blogger 관리 화면의 **글 목록**에 *임시저장* 글이 생겼는지 확인합니다.
-4. 이후에는 매일 오전 9시에 블로그마다 1편씩 자동으로 만들어집니다.
+1. GitHub 저장소 → **Actions → Blogger 업로드 → Run workflow** 를 누릅니다.
+2. 끝나면 Blogger 관리 화면의 **글 목록**에 *임시저장* 글이 생겼는지 확인합니다.
 
 ---
 
 ## 매일 할 일
 
-1. Blogger 에서 임시저장된 글을 읽고 사실관계(숫자, 가격, 제도 등)를 확인합니다.
+1. 아침에 Claude 가 연 PR 과 구글 드라이브의 주제 목록을 훑어보고, 괜찮으면 PR 을 **병합**합니다. 빼고 싶은 글은 PR 에서 해당 파일을 지우면 됩니다.
+2. Blogger 에서 임시저장된 글을 읽고 사실관계(숫자, 가격, 제도 등)를 확인합니다.
    글 안에 "(작성 시점 기준, 최신 정보 확인 필요)" 같은 표시가 있으면 꼭 확인하세요.
-2. 내 경험이나 사진, 의견을 한두 문단이라도 덧붙이면 품질과 검색 노출 모두에 도움이 됩니다.
-3. **게시**를 누릅니다.
+3. 내 경험이나 사진, 의견을 한두 문단이라도 덧붙이면 품질과 검색 노출 모두에 도움이 됩니다.
+4. **게시**를 누릅니다.
 
 ### 바로 공개로 바꾸고 싶다면
 
@@ -128,26 +119,23 @@ GitHub 저장소 → **Settings → Secrets and variables → Actions → New re
 
 | 하고 싶은 것 | 방법 |
 |---|---|
-| 하루에 올리는 글 수 | 저장소 변수 `POSTS_PER_RUN` (기본 1) |
-| 한쪽 블로그만 운영 | 저장소 변수 `BLOGS` = `ko` 또는 `en` |
-| 실행 시간 | `.github/workflows/auto-post.yml` 의 `cron` (UTC 기준, 한국 시간 −9시간) |
+| 하루에 쓰는 글 수 | `config/blogs.yaml` 의 `posts_per_day` |
+| 주제를 가져올 나라 | `config/blogs.yaml` 의 `trends_geo` (예: KR, US, GB) |
 | 글 길이 기준, 독자층 | `config/blogs.yaml` 의 `min_chars`, `audience` |
-| 글 쓰는 방식 | `scripts/generate.py` 의 `SYSTEM_PROMPT` |
-| 모델 / 사고 깊이 | 저장소 변수 `CLAUDE_MODEL`(기본 `claude-opus-5-5`), `CLAUDE_EFFORT`(`low`/`medium`/`high`, 기본 `high`) |
-| 특정 주제에 방향 주기 | `topics/*.txt` 에 `주제 \| 추가 지시` 형식으로 작성 |
-| 다시 써야 하는 글 | 해당 `drafts/` 파일을 지우면 다음 실행 때 같은 주제로 새로 씁니다 |
+| 글 쓰는 규칙, 피할 주제 | `docs/writing-guide.md` |
+| 직접 원하는 주제 | `topics/*.txt` 에 `주제 \| 추가 지시` 형식으로 작성 |
+| 한쪽 블로그만 업로드 | 저장소 변수 `BLOGS` = `ko` 또는 `en` |
+| 작성 시간 변경·일시 정지 | Claude 프로젝트 채팅에서 "예약 작업 시간을 바꿔 줘"처럼 요청 |
+| 다시 써야 하는 글 | 해당 `drafts/` 파일을 지우고 `topics/*.txt` 에 주제를 적으면 다음 날 새로 씁니다 |
 
-## 내 PC 에서 직접 실행하기 (선택)
+## 내 PC 에서 업로드 확인하기 (선택)
 
 ```bash
 pip install -r requirements.txt
-export ANTHROPIC_API_KEY=sk-ant-...
-python -m scripts.generate --blog ko                  # 다음 주제 1편 생성
-python -m scripts.generate --blog en --topic "원하는 주제"
-python -m scripts.publish --blog ko --dry-run         # 올릴 대상만 확인
+python -m scripts.publish --blog ko --dry-run   # 올릴 대상만 확인
 ```
 
-업로드까지 하려면 5단계의 Google 관련 값과 블로그 ID 를 같은 이름의 환경 변수로 설정한 뒤 `python -m scripts.publish --blog ko` 를 실행합니다.
+업로드까지 하려면 4단계의 값을 같은 이름의 환경 변수로 설정한 뒤 `python -m scripts.publish --blog ko` 를 실행합니다.
 
 ## AdSense 신청 팁
 
@@ -160,10 +148,10 @@ python -m scripts.publish --blog ko --dry-run         # 올릴 대상만 확인
 - **`Google 토큰 갱신 실패 (400) invalid_grant`**: 리프레시 토큰이 만료되었거나 취소되었습니다. OAuth 동의 화면이 *프로덕션*인지 확인한 뒤 4단계를 다시 하고 `GOOGLE_REFRESH_TOKEN` 시크릿을 새 값으로 바꾸세요.
 - **`Blogger 업로드 실패 (403)`**: Blogger API v3 가 사용 설정되어 있는지, 토큰을 받은 계정이 그 블로그의 관리자인지 확인하세요.
 - **`Blogger 업로드 실패 (404)`**: `BLOGGER_BLOG_ID_KO` / `_EN` 값이 올바른지 확인하세요.
-- **`남은 주제가 없습니다`**: `topics/*.txt` 에 새 주제를 추가하세요.
+- **아침에 PR 이 안 올라왔어요**: Claude 프로젝트에서 예약 작업 실행 기록을 확인해 달라고 요청하세요. Claude 구독 사용량 한도에 걸리면 그날 실행이 실패할 수 있습니다.
 
 ## 나중에 WordPress 로 옮기기
 
 `scripts/publishers/base.py` 의 `Publisher` 인터페이스(`publish(title, html, labels, as_draft)`)를 구현한
 `scripts/publishers/wordpress.py` 를 추가하고, `scripts/publishers/__init__.py` 에 연결한 다음
-`config/blogs.yaml` 의 블로그 설정에 `platform: wordpress` 를 넣으면 됩니다. 글 생성 부분은 그대로 씁니다.
+`config/blogs.yaml` 의 블로그 설정에 `platform: wordpress` 를 넣으면 됩니다. 글 작성 부분은 그대로 씁니다.

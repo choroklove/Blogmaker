@@ -1,5 +1,3 @@
-# One topic per line. Lines starting with '#' are ignored.
-# Topics that already have a draft in drafts/en are skipped automatically.
-# Tip: use "topic | extra instructions" to steer a post.
-How to build an emergency fund on a small salary | include a worked monthly example
-Beginner's guide to meal prepping for the week
+# (Optional) English topics you want written, one per line. Lines starting with '#' are ignored.
+# The daily task uses these before Google Trends topics and removes each one once its post exists.
+# Use "topic | extra instructions" to steer a post.

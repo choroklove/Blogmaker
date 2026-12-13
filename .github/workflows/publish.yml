@@ -1,17 +1,19 @@
-name: 자동 글 생성 및 Blogger 업로드
+name: Blogger 업로드
 
+# 글은 Claude 예약 작업이 매일 drafts/ 에 써서 PR 로 올립니다 (API 키 불필요).
+# 이 워크플로는 main 에 들어온 status: draft 글을 Blogger 에 올리기만 합니다.
 on:
+  push:
+    branches: [main]
+    paths: ["drafts/**"]
   schedule:
-    # 매일 한국 시간 오전 9시 (UTC 00:00). 바꾸려면 cron 값을 수정하세요.
-    - cron: "0 0 * * *"
+    # 놓친 글이 있으면 매일 한국 시간 오전 10시(UTC 01:00)에 다시 시도
+    - cron: "0 1 * * *"
   workflow_dispatch:
     inputs:
       blogs:
         description: "처리할 블로그 (공백으로 구분)"
         default: "ko en"
-      count:
-        description: "블로그당 새로 만들 글 수"
-        default: "1"
       publish_mode:
         description: "draft = Blogger 임시저장(기본), live = 바로 공개"
         type: choice
@@ -22,14 +24,13 @@ permissions:
   contents: write
 
 concurrency:
-  group: auto-post
+  group: blogger-publish
   cancel-in-progress: false
 
 jobs:
-  run:
+  publish:
     runs-on: ubuntu-latest
     env:
-      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
       GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
       GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
@@ -38,9 +39,6 @@ jobs:
       # 수동 실행 값 > 저장소 변수(Settings → Variables) PUBLISH_MODE > 기본값 draft
       PUBLISH_MODE: ${{ inputs.publish_mode || vars.PUBLISH_MODE || 'draft' }}
       BLOGS: ${{ inputs.blogs || vars.BLOGS || 'ko en' }}
-      COUNT: ${{ inputs.count || vars.POSTS_PER_RUN || '1' }}
-      CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL || 'claude-opus-5-5' }}
-      CLAUDE_EFFORT: ${{ vars.CLAUDE_EFFORT || 'high' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -51,35 +49,25 @@ jobs:
 
       - run: pip install -r requirements.txt
 
-      - name: 글 생성 (Claude)
-        run: |
-          if [ -z "$ANTHROPIC_API_KEY" ]; then
-            echo "::warning::ANTHROPIC_API_KEY 시크릿이 없어 글 생성을 건너뜁니다. README 를 참고해 등록하세요."
-            exit 0
-          fi
-          for blog in $BLOGS; do
-            python -m scripts.generate --blog "$blog" --count "$COUNT"
-          done
-
       - name: Blogger 업로드
         run: |
           if [ -z "$GOOGLE_REFRESH_TOKEN" ]; then
-            echo "::warning::Google 인증 시크릿이 없어 업로드를 건너뜁니다. 초안은 drafts/ 에 저장됩니다."
+            echo "::warning::Google 인증 시크릿이 아직 없어 업로드를 건너뜁니다. README 의 설정 단계를 확인하세요."
             exit 0
           fi
           for blog in $BLOGS; do
             python -m scripts.publish --blog "$blog"
           done
 
-      - name: 초안 저장소에 커밋
+      - name: 업로드 상태를 저장소에 기록
         if: always()
         run: |
           git config user.name "blogmaker-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add drafts
           if git diff --cached --quiet; then
-            echo "변경된 초안 없음"
+            echo "변경 없음"
           else
-            git commit -m "chore: 자동 생성 글 $(date -u +%Y-%m-%d)"
+            git commit -m "chore: Blogger 업로드 상태 기록 $(date -u +%Y-%m-%d)"
             git push
           fi
