@@ -1,0 +1,19 @@
+# 블로그별 설정. blog_id_env 에 적힌 이름의 GitHub Secret 에 실제 Blogger 블로그 ID 를 넣으세요.
+# 매일 글을 쓰는 Claude 예약 작업도 이 파일을 읽습니다 (docs/writing-guide.md 참고).
+blogs:
+  ko:
+    language: ko
+    blog_id_env: BLOGGER_BLOG_ID_KO
+    drafts_dir: drafts/ko
+    trends_geo: KR          # 구글 트렌드 국가
+    posts_per_day: 3        # 하루에 쓸 글 수
+    audience: "한국어를 쓰는 일반 독자"
+    min_chars: 2000         # 본문 최소 글자 수 (품질 기준)
+  en:
+    language: en
+    blog_id_env: BLOGGER_BLOG_ID_EN
+    drafts_dir: drafts/en
+    trends_geo: US
+    posts_per_day: 3
+    audience: "English-speaking general readers"
+    min_chars: 4000
