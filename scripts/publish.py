@@ -14,6 +14,7 @@ import argparse
 import datetime as dt
 import os
 import sys
+import time
 
 import markdown
 
@@ -30,6 +31,8 @@ def main() -> int:
     parser.add_argument("--limit", type=int, default=0, help="이번에 올릴 최대 글 수 (0 = 전부)")
     parser.add_argument("--live", action="store_true", help="임시저장이 아니라 바로 공개 게시")
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--delay", type=float, default=float(os.environ.get("UPLOAD_DELAY", "20")),
+                        help="글 하나를 올린 뒤 기다리는 시간(초). Blogger 요청 한도를 넘지 않게 합니다.")
     args = parser.parse_args()
 
     live = args.live or os.environ.get("PUBLISH_MODE", "draft").lower() == "live"
@@ -48,10 +51,13 @@ def main() -> int:
         return 0
 
     from scripts.publishers import get_publisher
+    from scripts.publishers.blogger import RateLimited
 
     publisher = get_publisher(cfg)
     failures = 0
-    for d in targets:
+    for i, d in enumerate(targets):
+        if i:
+            time.sleep(args.delay)
         try:
             result = publisher.publish(
                 title=d.meta["title"],
@@ -59,6 +65,10 @@ def main() -> int:
                 labels=d.meta.get("labels", []),
                 as_draft=not live,
             )
+        except RateLimited as exc:
+            left = len(targets) - i
+            print(f"  ! Blogger 요청 한도에 걸려 남은 {left}개 글은 다음 실행(매일 오전 10시)에 올립니다. {exc}", file=sys.stderr)
+            break
         except RuntimeError as exc:
             print(f"  ✗ {d.path.name}: {exc}", file=sys.stderr)
             failures += 1
