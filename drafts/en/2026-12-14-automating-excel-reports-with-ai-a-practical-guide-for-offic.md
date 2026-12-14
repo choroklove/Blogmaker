@@ -14,7 +14,7 @@ topic: Automating Excel reports with AI
 language: en
 created: '2026-12-14'
 model: claude-opus-5-5
-status: needs_update
+status: uploaded_draft
 source: topics-file
 sources:
 - https://justinmckelvey.com/blog/copilot-for-excel
@@ -33,6 +33,7 @@ images:
   page: https://unsplash.com/photos/turned-on-monitoring-screen-qwtCeJ5cLYs
   author: Stephen Dawson
   source: Unsplash
+updated_at: '2026-12-14T10:29:45+00:00'
 ---
 
 If your week includes a recurring Excel report, you already know the routine: export the data, clean it up, rebuild the same formulas, refresh the PivotTable, and format everything before it goes out. AI can now handle a big chunk of that work, and you don't need to memorize a single function name to use it. This guide shows how to automate Excel reporting with the AI tools most office workers already have access to, along with prompts you can copy and a checklist to make sure the numbers are right.

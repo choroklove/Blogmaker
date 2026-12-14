@@ -13,7 +13,7 @@ topic: 5 AI tools that save office workers an hour a day
 language: en
 created: '2026-12-14'
 model: claude-opus-5-5
-status: needs_update
+status: uploaded_draft
 source: topics-file
 sources:
 - https://costgoat.com/pricing/chatgpt
@@ -34,6 +34,7 @@ images:
   page: https://unsplash.com/photos/three-people-sitting-at-a-table-with-laptops-and-notebooks-Uzwig52Fpqg
   author: Derek Coleman
   source: Unsplash
+updated_at: '2026-12-14T10:29:24+00:00'
 ---
 
 An hour a day adds up to more than five weeks of work a year. That's the kind of time office workers are getting back by handing routine writing, spreadsheet work, and meeting notes to AI. The catch is that there are hundreds of AI tools, and most people don't have time to test them all. This list narrows it down to five tools that cover the biggest time sinks in a typical office job, with honest notes on what's free, what costs money, and where each one fits.

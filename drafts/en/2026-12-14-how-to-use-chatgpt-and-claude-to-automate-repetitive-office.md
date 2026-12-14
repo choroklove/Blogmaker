@@ -14,7 +14,7 @@ topic: How to use ChatGPT and Claude to automate repetitive office tasks
 language: en
 created: '2026-12-14'
 model: claude-opus-5-5
-status: needs_update
+status: uploaded_draft
 source: topics-file
 sources:
 - https://costgoat.com/pricing/chatgpt
@@ -33,6 +33,7 @@ images:
   page: https://unsplash.com/photos/a-group-of-people-sitting-around-a-table-with-a-laptop-xyRq7HTrH_4
   author: Zest Tea
   source: Unsplash
+updated_at: '2026-12-14T10:30:06+00:00'
 ---
 
 Every office job has them: the weekly status update, the meeting notes nobody wants to write, the same customer question answered for the fifteenth time. These tasks aren't hard, but they eat hours. AI assistants like ChatGPT and Claude are very good at exactly this kind of work, and you don't need any technical background to start. This guide walks you through picking a plan, writing prompts that actually work, and three real examples you can copy and use today.

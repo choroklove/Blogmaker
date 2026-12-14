@@ -12,7 +12,7 @@ topic: 직장인을 위한 ChatGPT·Claude 업무 활용법 총정리
 language: ko
 created: '2026-12-14'
 model: claude-opus-5-5
-status: needs_update
+status: published
 source: topics-file
 sources:
 - https://costgoat.com/pricing/chatgpt
@@ -20,7 +20,7 @@ sources:
 - https://endless.app/blog/claude-pricing
 - https://www.lilachbullock.com/claude-pricing/
 post_id: '3740540300840831338'
-post_url: https://beyondthesantiago.blogspot.com/
+post_url: https://beyondthesantiago.blogspot.com/2026/12/chatgptclaude.html
 uploaded_at: '2026-12-14T10:15:34+00:00'
 images:
 - url: https://images.unsplash.com/photo-1758874383524-5a22fc2190d2
@@ -31,6 +31,7 @@ images:
   page: https://unsplash.com/photos/three-people-sitting-at-a-table-with-laptops-and-notebooks-Uzwig52Fpqg
   author: Derek Coleman
   source: Unsplash
+updated_at: '2026-12-14T10:29:22+00:00'
 ---
 
 "AI가 일을 도와준다는데, 막상 열어 보면 뭘 물어봐야 할지 모르겠다." 직장인에게 가장 많이 듣는 이야기입니다. ChatGPT와 Claude는 둘 다 무료로 시작할 수 있고, 회의록 정리, 보고서 초안, 이메일 작성처럼 매일 하는 일에서 바로 시간을 줄여 줍니다. 이 글은 처음 쓰는 분 눈높이에 맞춰 **어떤 요금제로 시작할지, 어떻게 물어봐야 하는지, 실제로 어떤 결과가 나오는지**를 순서대로 정리했습니다.
