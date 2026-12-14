@@ -60,18 +60,18 @@ class BloggerPublisher(Publisher):
             self._token = resp.json()["access_token"]
         return self._token
 
-    def publish(self, *, title: str, html: str, labels: list[str], as_draft: bool) -> PublishResult:
+    def _send(self, method: str, url: str, *, params: dict, body: dict) -> dict:
         for attempt in range(len(RETRY_WAITS) + 1):
-            resp = requests.post(
-                f"{API_BASE}/blogs/{self.blog_id}/posts/",
-                params={"isDraft": "true" if as_draft else "false"},
+            resp = requests.request(
+                method,
+                url,
+                params=params,
                 headers={"Authorization": f"Bearer {self._access_token()}"},
-                json={"kind": "blogger#post", "title": title, "content": html, "labels": labels},
+                json=body,
                 timeout=60,
             )
             if resp.status_code in (200, 201):
-                data = resp.json()
-                return PublishResult(post_id=data["id"], url=data.get("url", ""), is_draft=as_draft)
+                return resp.json()
             retryable = resp.status_code == 429 or resp.status_code >= 500
             if not retryable or attempt == len(RETRY_WAITS):
                 break
@@ -80,4 +80,27 @@ class BloggerPublisher(Publisher):
             time.sleep(wait)
         if resp.status_code == 429:
             raise RateLimited(f"Blogger 요청 한도 초과 (429): {resp.text}")
-        raise RuntimeError(f"Blogger 업로드 실패 ({resp.status_code}): {resp.text}")
+        raise RuntimeError(f"Blogger 요청 실패 ({resp.status_code}): {resp.text}")
+
+    def publish(self, *, title: str, html: str, labels: list[str], as_draft: bool) -> PublishResult:
+        data = self._send(
+            "POST",
+            f"{API_BASE}/blogs/{self.blog_id}/posts/",
+            params={"isDraft": "true" if as_draft else "false"},
+            body={"kind": "blogger#post", "title": title, "content": html, "labels": labels},
+        )
+        return PublishResult(post_id=data["id"], url=data.get("url", ""), is_draft=as_draft)
+
+    def update(self, *, post_id: str, title: str, html: str, labels: list[str]) -> PublishResult:
+        # patch 는 보낸 항목만 바꾸고, 임시저장/공개 상태는 건드리지 않습니다.
+        data = self._send(
+            "PATCH",
+            f"{API_BASE}/blogs/{self.blog_id}/posts/{post_id}",
+            params={},
+            body={"title": title, "content": html, "labels": labels},
+        )
+        return PublishResult(
+            post_id=data.get("id", post_id),
+            url=data.get("url", ""),
+            is_draft=data.get("status", "DRAFT") != "LIVE",
+        )

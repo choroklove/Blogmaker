@@ -74,3 +74,36 @@ sources:
 - 독자가 글을 읽고 **바로 따라 할 수 있게** 단계, 예시, 복사 가능한 프롬프트를 넣는다.
 - 도구의 요금·기능은 자주 바뀌므로 "(작성 시점 기준, 최신 정보 확인 필요)"라고 표시한다.
 - 회사 기밀·개인정보를 AI에 넣지 않도록 필요한 곳에서 안내한다.
+
+## 사진 넣기
+
+글마다 내용과 관련된 사진을 **1~2장** 넣는다.
+
+- **출처는 Unsplash 또는 Pexels 의 무료 사진만** 쓴다. Unsplash 에서는 "Free to use under the Unsplash License" 로 표시된 사진만 쓰고, 유료(Unsplash+) 사진은 쓰지 않는다.
+- 뉴스 사진, 연예인·정치인 등 실존 인물이 알아보이는 사진, 회사 로고·제품 화면이 주인공인 사진은 쓰지 않는다. 다른 블로그나 검색 결과에서 가져온 그림도 쓰지 않는다.
+- 사진 페이지에서 촬영자 이름, 촬영자 프로필 주소, 사진 페이지 주소, 이미지 주소를 확인한다.
+  - Unsplash 이미지 주소는 `https://images.unsplash.com/photo-...` 형식이고, 뒤에 `?w=1200&q=80&auto=format&fit=crop` 을 붙인다.
+  - Pexels 이미지 주소는 `https://images.pexels.com/photos/...` 형식이고, 뒤에 `?auto=compress&cs=tinysrgb&w=1200` 을 붙인다.
+- 위치: 첫 사진은 도입 문단 바로 아래, 두 번째 사진은 본문 중간 소제목 아래에 넣는다.
+- 형식: 사진 바로 아래 줄에 출처를 기울임꼴로 적는다. 대체 텍스트(`[]` 안)는 사진 내용을 한 문장으로 설명한다.
+
+```markdown
+![노트북 화면에 스프레드시트를 띄워 놓고 타이핑하는 손](https://images.unsplash.com/photo-1759752393975-7ca7b302fcc6?w=1200&q=80&auto=format&fit=crop)
+*사진: [Bluestonex](https://unsplash.com/@bluestonex_apphaus?utm_source=blogmaker&utm_medium=referral) / [Unsplash](https://unsplash.com/?utm_source=blogmaker&utm_medium=referral)*
+```
+
+영어 블로그는 `*Photo by [이름](프로필) on [Unsplash](https://unsplash.com/?utm_source=blogmaker&utm_medium=referral)*` 형식으로 쓴다. Pexels 사진이면 `Unsplash` 대신 `Pexels` 와 `https://www.pexels.com` 을 쓴다.
+
+머리말에는 사용한 사진을 기록한다.
+
+```yaml
+images:
+  - url: https://images.unsplash.com/photo-...
+    page: https://unsplash.com/photos/...
+    author: 촬영자 이름
+    source: Unsplash
+```
+
+## 이미 올린 글 고치기
+
+Blogger 에 올라간 글(`status: uploaded_draft` 또는 `published`, `post_id` 있음)을 고칠 때는 파일 내용을 고치고 `status: needs_update` 로 바꾼다. main 에 들어가면 GitHub Actions 가 같은 Blogger 글을 수정한다(새 글을 만들지 않는다). `post_id` 는 지우지 않는다.
