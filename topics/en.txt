@@ -1,7 +1,4 @@
 # (Optional) English topics you want written, one per line. Lines starting with '#' are ignored.
 # The daily task uses these before Google Trends topics and removes each one once its post exists.
 # Use "topic | extra instructions" to steer a post.
-How to use ChatGPT and Claude to automate repetitive office tasks | Beginner-friendly, step-by-step, include 3 real examples
-Automating Excel reports with AI: a practical guide for office workers | Include sample prompts readers can copy
-5 AI tools that save office workers an hour a day | Compare free vs paid plans, mention pricing may change
 Writing better work emails with AI: prompts that actually work | Include before/after examples
