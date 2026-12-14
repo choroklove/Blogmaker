@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import os
+import time
 
 import requests
 
@@ -14,6 +15,13 @@ from scripts.publishers.base import Publisher, PublishResult
 
 TOKEN_URL = "https://oauth2.googleapis.com/token"
 API_BASE = "https://www.googleapis.com/blogger/v3"
+
+# 429(요청 한도 초과)·5xx 일 때 다시 시도하기 전 기다리는 시간(초)
+RETRY_WAITS = (30, 90, 180)
+
+
+class RateLimited(RuntimeError):
+    """Blogger 요청 한도(429)를 다시 시도해도 넘지 못했을 때. 남은 글은 다음 실행으로 미룹니다."""
 
 
 def _require_env(name: str) -> str:
@@ -53,14 +61,23 @@ class BloggerPublisher(Publisher):
         return self._token
 
     def publish(self, *, title: str, html: str, labels: list[str], as_draft: bool) -> PublishResult:
-        resp = requests.post(
-            f"{API_BASE}/blogs/{self.blog_id}/posts/",
-            params={"isDraft": "true" if as_draft else "false"},
-            headers={"Authorization": f"Bearer {self._access_token()}"},
-            json={"kind": "blogger#post", "title": title, "content": html, "labels": labels},
-            timeout=60,
-        )
-        if resp.status_code not in (200, 201):
-            raise RuntimeError(f"Blogger 업로드 실패 ({resp.status_code}): {resp.text}")
-        data = resp.json()
-        return PublishResult(post_id=data["id"], url=data.get("url", ""), is_draft=as_draft)
+        for attempt in range(len(RETRY_WAITS) + 1):
+            resp = requests.post(
+                f"{API_BASE}/blogs/{self.blog_id}/posts/",
+                params={"isDraft": "true" if as_draft else "false"},
+                headers={"Authorization": f"Bearer {self._access_token()}"},
+                json={"kind": "blogger#post", "title": title, "content": html, "labels": labels},
+                timeout=60,
+            )
+            if resp.status_code in (200, 201):
+                data = resp.json()
+                return PublishResult(post_id=data["id"], url=data.get("url", ""), is_draft=as_draft)
+            retryable = resp.status_code == 429 or resp.status_code >= 500
+            if not retryable or attempt == len(RETRY_WAITS):
+                break
+            wait = RETRY_WAITS[attempt]
+            print(f"    Blogger 응답 {resp.status_code}, {wait}초 뒤 다시 시도합니다 ({attempt + 1}/{len(RETRY_WAITS)})")
+            time.sleep(wait)
+        if resp.status_code == 429:
+            raise RateLimited(f"Blogger 요청 한도 초과 (429): {resp.text}")
+        raise RuntimeError(f"Blogger 업로드 실패 ({resp.status_code}): {resp.text}")

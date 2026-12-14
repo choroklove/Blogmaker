@@ -40,7 +40,10 @@ jobs:
       PUBLISH_MODE: ${{ inputs.publish_mode || vars.PUBLISH_MODE || 'draft' }}
       BLOGS: ${{ inputs.blogs || vars.BLOGS || 'ko en' }}
     steps:
+      # 다시 실행(Re-run)해도 옛 커밋이 아닌 최신 main 으로 올려야 같은 글이 두 번 올라가지 않습니다.
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - uses: actions/setup-python@v5
         with:
@@ -69,5 +72,6 @@ jobs:
             echo "변경 없음"
           else
             git commit -m "chore: Blogger 업로드 상태 기록 $(date -u +%Y-%m-%d)"
+            git pull --rebase origin main
             git push
           fi
