@@ -1,17 +1,28 @@
 ---
-title: "Geminid Meteor Shower 2026: Peak Times, Best Viewing Hours, and How to See It Tonight"
-description: "The 2026 Geminids peak around 14:00 UTC on December 14 with a thin crescent Moon. Here's when to look in your time zone, how many meteors to expect, and simple tips for seeing the most."
-labels: [Geminids, meteor shower, stargazing, astronomy, December 2026]
+title: 'Geminid Meteor Shower 2026: Peak Times, Best Viewing Hours, and How to See
+  It Tonight'
+description: The 2026 Geminids peak around 14:00 UTC on December 14 with a thin crescent
+  Moon. Here's when to look in your time zone, how many meteors to expect, and simple
+  tips for seeing the most.
+labels:
+- Geminids
+- meteor shower
+- stargazing
+- astronomy
+- December 2026
 topic: Geminids meteor shower
 language: en
 created: '2026-12-13'
 model: claude-opus-5-5
-status: draft
+status: uploaded_draft
 source: google-trends
 sources:
-  - https://www.amsmeteors.org/2026/12/viewing-the-2026-geminid-meteor-shower/
-  - https://earthsky.org/astronomy-essentials/everything-you-need-to-know-geminid-meteor-shower/
-  - https://starwalk.space/en/news/geminid-meteor-shower
+- https://www.amsmeteors.org/2026/12/viewing-the-2026-geminid-meteor-shower/
+- https://earthsky.org/astronomy-essentials/everything-you-need-to-know-geminid-meteor-shower/
+- https://starwalk.space/en/news/geminid-meteor-shower
+post_id: '4483586202330408232'
+post_url: https://dreaming-santiago.blogspot.com/
+uploaded_at: '2026-12-14T10:21:43+00:00'
 ---
 
 If you've seen "Geminids" pop up in your feed this week, there's a good reason: the best meteor shower of the year is peaking right now, and 2026 is shaping up to be a great year to watch it. The Moon is only a thin crescent, the shower is famously reliable, and you don't need any equipment beyond a warm coat. Here's everything you need to know to catch it.

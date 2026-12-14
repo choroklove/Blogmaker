@@ -1,17 +1,28 @@
 ---
-title: "Who Won the 2026 Heisman Trophy? Jeremiah Smith's Record Season, Full Results, and What's Next"
-description: "Ohio State wide receiver Jeremiah Smith won the 2026 Heisman Trophy with 2,341 points and 618 first-place votes. Here are the full results, his record-setting stats, and the history he made."
-labels: [Heisman Trophy, Jeremiah Smith, Ohio State, college football, 2026]
+title: Who Won the 2026 Heisman Trophy? Jeremiah Smith's Record Season, Full Results,
+  and What's Next
+description: Ohio State wide receiver Jeremiah Smith won the 2026 Heisman Trophy with
+  2,341 points and 618 first-place votes. Here are the full results, his record-setting
+  stats, and the history he made.
+labels:
+- Heisman Trophy
+- Jeremiah Smith
+- Ohio State
+- college football
+- 2026
 topic: Heisman Trophy
 language: en
 created: '2026-12-13'
 model: claude-opus-5-5
-status: draft
+status: uploaded_draft
 source: google-trends
 sources:
-  - https://www.heisman.com/articles/ohio-state-wide-receiver-jeremiah-smith-wins-2026-heisman-trophy/
-  - https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/jeremiah-smith-wins-the-2026-heisman-trophy
-  - https://sports.yahoo.com/college-football/articles/2026-heisman-trophy-final-votes-010432833.html
+- https://www.heisman.com/articles/ohio-state-wide-receiver-jeremiah-smith-wins-2026-heisman-trophy/
+- https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/jeremiah-smith-wins-the-2026-heisman-trophy
+- https://sports.yahoo.com/college-football/articles/2026-heisman-trophy-final-votes-010432833.html
+post_id: '2098922265440121663'
+post_url: https://dreaming-santiago.blogspot.com/
+uploaded_at: '2026-12-14T10:22:03+00:00'
 ---
 
 "Who won the Heisman Trophy this year?" shot up the search charts Saturday night, and the answer is a name college football fans have been talking about since his freshman season: **Ohio State wide receiver Jeremiah Smith**. Smith won the 2026 Heisman Trophy on Saturday, December 12, at the ceremony in New York, becoming one of the rare wide receivers to take home college football's most famous individual award. Here's a full breakdown of the results, the numbers behind his season, and the history he made.

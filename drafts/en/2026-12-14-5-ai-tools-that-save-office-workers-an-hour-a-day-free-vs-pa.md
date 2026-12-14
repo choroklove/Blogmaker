@@ -1,20 +1,30 @@
 ---
-title: "5 AI Tools That Save Office Workers an Hour a Day: Free vs. Paid Plans Compared"
-description: "Five AI tools that cut real time from everyday office work: ChatGPT, Claude, Copilot in Excel, Gemini in Google Sheets, and Otter. See what each does best, free vs. paid plans, and how to start."
-labels: [AI tools, productivity, ChatGPT, Copilot, office work]
+title: '5 AI Tools That Save Office Workers an Hour a Day: Free vs. Paid Plans Compared'
+description: 'Five AI tools that cut real time from everyday office work: ChatGPT,
+  Claude, Copilot in Excel, Gemini in Google Sheets, and Otter. See what each does
+  best, free vs. paid plans, and how to start.'
+labels:
+- AI tools
+- productivity
+- ChatGPT
+- Copilot
+- office work
 topic: 5 AI tools that save office workers an hour a day
 language: en
 created: '2026-12-14'
 model: claude-opus-5-5
-status: draft
+status: uploaded_draft
 source: topics-file
 sources:
-  - https://costgoat.com/pricing/chatgpt
-  - https://endless.app/blog/claude-pricing
-  - https://justinmckelvey.com/blog/copilot-for-excel
-  - https://workspaceupdates.googleblog.com/2026/04/build-and-edit-complex-spreadsheets-with-Gemini-in-Google-Sheets.html
-  - https://tldv.io/blog/otter-pricing/
-  - https://www.castmagic.io/blog/otter-ai-pricing
+- https://costgoat.com/pricing/chatgpt
+- https://endless.app/blog/claude-pricing
+- https://justinmckelvey.com/blog/copilot-for-excel
+- https://workspaceupdates.googleblog.com/2026/04/build-and-edit-complex-spreadsheets-with-Gemini-in-Google-Sheets.html
+- https://tldv.io/blog/otter-pricing/
+- https://www.castmagic.io/blog/otter-ai-pricing
+post_id: '2442367427523016639'
+post_url: https://dreaming-santiago.blogspot.com/
+uploaded_at: '2026-12-14T10:22:23+00:00'
 ---
 
 An hour a day adds up to more than five weeks of work a year. That's the kind of time office workers are getting back by handing routine writing, spreadsheet work, and meeting notes to AI. The catch is that there are hundreds of AI tools, and most people don't have time to test them all. This list narrows it down to five tools that cover the biggest time sinks in a typical office job, with honest notes on what's free, what costs money, and where each one fits.

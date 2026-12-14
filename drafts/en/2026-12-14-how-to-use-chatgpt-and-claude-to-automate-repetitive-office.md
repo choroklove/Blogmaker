@@ -1,18 +1,29 @@
 ---
-title: "How to Use ChatGPT and Claude to Automate Repetitive Office Tasks: A Beginner's Step-by-Step Guide"
-description: "A beginner-friendly guide to handing your repetitive office work to ChatGPT or Claude. Learn which plan to start with, a simple prompt formula, and three real examples with prompts you can copy today."
-labels: [ChatGPT, Claude, AI productivity, office automation, prompts]
+title: 'How to Use ChatGPT and Claude to Automate Repetitive Office Tasks: A Beginner''s
+  Step-by-Step Guide'
+description: A beginner-friendly guide to handing your repetitive office work to ChatGPT
+  or Claude. Learn which plan to start with, a simple prompt formula, and three real
+  examples with prompts you can copy today.
+labels:
+- ChatGPT
+- Claude
+- AI productivity
+- office automation
+- prompts
 topic: How to use ChatGPT and Claude to automate repetitive office tasks
 language: en
 created: '2026-12-14'
 model: claude-opus-5-5
-status: draft
+status: uploaded_draft
 source: topics-file
 sources:
-  - https://costgoat.com/pricing/chatgpt
-  - https://theaicareerlab.com/blog/chatgpt-pricing-plans-explained
-  - https://endless.app/blog/claude-pricing
-  - https://www.lilachbullock.com/claude-pricing/
+- https://costgoat.com/pricing/chatgpt
+- https://theaicareerlab.com/blog/chatgpt-pricing-plans-explained
+- https://endless.app/blog/claude-pricing
+- https://www.lilachbullock.com/claude-pricing/
+post_id: '1560339442960665818'
+post_url: https://dreaming-santiago.blogspot.com/
+uploaded_at: '2026-12-14T10:23:04+00:00'
 ---
 
 Every office job has them: the weekly status update, the meeting notes nobody wants to write, the same customer question answered for the fifteenth time. These tasks aren't hard, but they eat hours. AI assistants like ChatGPT and Claude are very good at exactly this kind of work, and you don't need any technical background to start. This guide walks you through picking a plan, writing prompts that actually work, and three real examples you can copy and use today.

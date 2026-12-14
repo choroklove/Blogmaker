@@ -1,18 +1,29 @@
 ---
-title: "Automating Excel Reports with AI: A Practical Guide for Office Workers (with Copy-and-Paste Prompts)"
-description: "Learn how to build formulas, PivotTables, and recurring Excel reports with Copilot in Excel, Gemini in Google Sheets, or ChatGPT and Claude, plus sample prompts you can copy and a checklist to verify results."
-labels: [Excel, Copilot, Google Sheets, AI productivity, reporting]
+title: 'Automating Excel Reports with AI: A Practical Guide for Office Workers (with
+  Copy-and-Paste Prompts)'
+description: Learn how to build formulas, PivotTables, and recurring Excel reports
+  with Copilot in Excel, Gemini in Google Sheets, or ChatGPT and Claude, plus sample
+  prompts you can copy and a checklist to verify results.
+labels:
+- Excel
+- Copilot
+- Google Sheets
+- AI productivity
+- reporting
 topic: Automating Excel reports with AI
 language: en
 created: '2026-12-14'
 model: claude-opus-5-5
-status: draft
+status: uploaded_draft
 source: topics-file
 sources:
-  - https://justinmckelvey.com/blog/copilot-for-excel
-  - https://www.usecarly.com/blog/excel-ai/
-  - https://www.jotform.com/ai/how-to-use-gemini-in-google-sheets/
-  - https://workspaceupdates.googleblog.com/2026/04/build-and-edit-complex-spreadsheets-with-Gemini-in-Google-Sheets.html
+- https://justinmckelvey.com/blog/copilot-for-excel
+- https://www.usecarly.com/blog/excel-ai/
+- https://www.jotform.com/ai/how-to-use-gemini-in-google-sheets/
+- https://workspaceupdates.googleblog.com/2026/04/build-and-edit-complex-spreadsheets-with-Gemini-in-Google-Sheets.html
+post_id: '1176735093544418610'
+post_url: https://dreaming-santiago.blogspot.com/
+uploaded_at: '2026-12-14T10:22:44+00:00'
 ---
 
 If your week includes a recurring Excel report, you already know the routine: export the data, clean it up, rebuild the same formulas, refresh the PivotTable, and format everything before it goes out. AI can now handle a big chunk of that work, and you don't need to memorize a single function name to use it. This guide shows how to automate Excel reporting with the AI tools most office workers already have access to, along with prompts you can copy and a checklist to make sure the numbers are right.
