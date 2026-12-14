@@ -1,18 +1,27 @@
 ---
-title: "직장인을 위한 ChatGPT·Claude 업무 활용법 총정리: 회의록·보고서·이메일 실전 예시"
-description: "ChatGPT와 Claude를 처음 쓰는 직장인을 위해 무료·유료 요금제 차이, 좋은 질문 공식, 회의록·보고서·이메일 3가지 실전 예시와 복사해 쓰는 프롬프트, 보안 수칙까지 정리했습니다."
-labels: [ChatGPT, Claude, AI 업무 활용, 직장인, 생산성]
+title: '직장인을 위한 ChatGPT·Claude 업무 활용법 총정리: 회의록·보고서·이메일 실전 예시'
+description: ChatGPT와 Claude를 처음 쓰는 직장인을 위해 무료·유료 요금제 차이, 좋은 질문 공식, 회의록·보고서·이메일 3가지
+  실전 예시와 복사해 쓰는 프롬프트, 보안 수칙까지 정리했습니다.
+labels:
+- ChatGPT
+- Claude
+- AI 업무 활용
+- 직장인
+- 생산성
 topic: 직장인을 위한 ChatGPT·Claude 업무 활용법 총정리
 language: ko
 created: '2026-12-14'
 model: claude-opus-5-5
-status: draft
+status: uploaded_draft
 source: topics-file
 sources:
-  - https://costgoat.com/pricing/chatgpt
-  - https://theaicareerlab.com/blog/chatgpt-pricing-plans-explained
-  - https://endless.app/blog/claude-pricing
-  - https://www.lilachbullock.com/claude-pricing/
+- https://costgoat.com/pricing/chatgpt
+- https://theaicareerlab.com/blog/chatgpt-pricing-plans-explained
+- https://endless.app/blog/claude-pricing
+- https://www.lilachbullock.com/claude-pricing/
+post_id: '3740540300840831338'
+post_url: https://beyondthesantiago.blogspot.com/
+uploaded_at: '2026-12-14T10:15:34+00:00'
 ---
 
 "AI가 일을 도와준다는데, 막상 열어 보면 뭘 물어봐야 할지 모르겠다." 직장인에게 가장 많이 듣는 이야기입니다. ChatGPT와 Claude는 둘 다 무료로 시작할 수 있고, 회의록 정리, 보고서 초안, 이메일 작성처럼 매일 하는 일에서 바로 시간을 줄여 줍니다. 이 글은 처음 쓰는 분 눈높이에 맞춰 **어떤 요금제로 시작할지, 어떻게 물어봐야 하는지, 실제로 어떤 결과가 나오는지**를 순서대로 정리했습니다.
