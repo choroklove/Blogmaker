@@ -14,7 +14,7 @@ topic: Automating Excel reports with AI
 language: en
 created: '2026-12-14'
 model: claude-opus-5-5
-status: uploaded_draft
+status: needs_update
 source: topics-file
 sources:
 - https://justinmckelvey.com/blog/copilot-for-excel
@@ -24,9 +24,21 @@ sources:
 post_id: '1176735093544418610'
 post_url: https://dreaming-santiago.blogspot.com/
 uploaded_at: '2026-12-14T10:22:44+00:00'
+images:
+- url: https://images.unsplash.com/photo-1759752393975-7ca7b302fcc6
+  page: https://unsplash.com/photos/hands-typing-on-a-laptop-with-a-spreadsheet-on-screen-iDqNlr1Y1_w
+  author: Bluestonex
+  source: Unsplash
+- url: https://images.unsplash.com/photo-1526628953301-3e589a6a8b74
+  page: https://unsplash.com/photos/turned-on-monitoring-screen-qwtCeJ5cLYs
+  author: Stephen Dawson
+  source: Unsplash
 ---
 
 If your week includes a recurring Excel report, you already know the routine: export the data, clean it up, rebuild the same formulas, refresh the PivotTable, and format everything before it goes out. AI can now handle a big chunk of that work, and you don't need to memorize a single function name to use it. This guide shows how to automate Excel reporting with the AI tools most office workers already have access to, along with prompts you can copy and a checklist to make sure the numbers are right.
+
+![Hands typing on a laptop with a spreadsheet on screen](https://images.unsplash.com/photo-1759752393975-7ca7b302fcc6?w=1200&q=80&auto=format&fit=crop)
+*Photo by [Bluestonex](https://unsplash.com/@bluestonex_apphaus?utm_source=blogmaker&utm_medium=referral) on [Unsplash](https://unsplash.com/?utm_source=blogmaker&utm_medium=referral)*
 
 ## Your Three Options
 
@@ -97,6 +109,9 @@ Add a column that calculates profit margin for each product.
 ```
 
 ## Step 3: Build the PivotTable
+
+![A data reporting dashboard on a laptop screen](https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?w=1200&q=80&auto=format&fit=crop)
+*Photo by [Stephen Dawson](https://unsplash.com/@dawson2406?utm_source=blogmaker&utm_medium=referral) on [Unsplash](https://unsplash.com/?utm_source=blogmaker&utm_medium=referral)*
 
 For PivotTables, just say what to group by and what to total.
 

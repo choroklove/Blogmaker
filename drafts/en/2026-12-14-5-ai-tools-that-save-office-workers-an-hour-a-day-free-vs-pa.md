@@ -13,7 +13,7 @@ topic: 5 AI tools that save office workers an hour a day
 language: en
 created: '2026-12-14'
 model: claude-opus-5-5
-status: uploaded_draft
+status: needs_update
 source: topics-file
 sources:
 - https://costgoat.com/pricing/chatgpt
@@ -25,9 +25,21 @@ sources:
 post_id: '2442367427523016639'
 post_url: https://dreaming-santiago.blogspot.com/
 uploaded_at: '2026-12-14T10:22:23+00:00'
+images:
+- url: https://images.unsplash.com/photo-1490724500206-cd5482e02b9e
+  page: https://unsplash.com/photos/white-desk-clock-near-pen-and-book-vcPtHBqHnKk
+  author: freestocks
+  source: Unsplash
+- url: https://images.unsplash.com/photo-1681993301317-2778fd518d4f
+  page: https://unsplash.com/photos/three-people-sitting-at-a-table-with-laptops-and-notebooks-Uzwig52Fpqg
+  author: Derek Coleman
+  source: Unsplash
 ---
 
 An hour a day adds up to more than five weeks of work a year. That's the kind of time office workers are getting back by handing routine writing, spreadsheet work, and meeting notes to AI. The catch is that there are hundreds of AI tools, and most people don't have time to test them all. This list narrows it down to five tools that cover the biggest time sinks in a typical office job, with honest notes on what's free, what costs money, and where each one fits.
+
+![A white desk clock next to a pen and notebook](https://images.unsplash.com/photo-1490724500206-cd5482e02b9e?w=1200&q=80&auto=format&fit=crop)
+*Photo by [freestocks](https://unsplash.com/@freestocks?utm_source=blogmaker&utm_medium=referral) on [Unsplash](https://unsplash.com/?utm_source=blogmaker&utm_medium=referral)*
 
 ## Quick Comparison
 
@@ -112,6 +124,9 @@ It's not available on free Google accounts. You'll need an eligible paid Workspa
 **Time saved:** Tagging a few hundred survey comments by hand can take an afternoon. With the =AI function, it takes minutes plus a spot check.
 
 ## 5. Otter: Meeting Notes That Write Themselves
+
+![Three people in a meeting with laptops and notebooks](https://images.unsplash.com/photo-1681993301317-2778fd518d4f?w=1200&q=80&auto=format&fit=crop)
+*Photo by [Derek Coleman](https://unsplash.com/@derektuff?utm_source=blogmaker&utm_medium=referral) on [Unsplash](https://unsplash.com/?utm_source=blogmaker&utm_medium=referral)*
 
 **Where it saves time:** transcribing meetings, summarizing them, and pulling out action items.
 

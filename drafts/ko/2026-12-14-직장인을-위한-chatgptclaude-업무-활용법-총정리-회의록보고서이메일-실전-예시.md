@@ -12,7 +12,7 @@ topic: 직장인을 위한 ChatGPT·Claude 업무 활용법 총정리
 language: ko
 created: '2026-12-14'
 model: claude-opus-5-5
-status: uploaded_draft
+status: needs_update
 source: topics-file
 sources:
 - https://costgoat.com/pricing/chatgpt
@@ -22,9 +22,21 @@ sources:
 post_id: '3740540300840831338'
 post_url: https://beyondthesantiago.blogspot.com/
 uploaded_at: '2026-12-14T10:15:34+00:00'
+images:
+- url: https://images.unsplash.com/photo-1758874383524-5a22fc2190d2
+  page: https://unsplash.com/photos/man-working-on-a-laptop-in-a-colorful-office-Z69_if4F1L4
+  author: Vitaly Gariev
+  source: Unsplash
+- url: https://images.unsplash.com/photo-1681993301317-2778fd518d4f
+  page: https://unsplash.com/photos/three-people-sitting-at-a-table-with-laptops-and-notebooks-Uzwig52Fpqg
+  author: Derek Coleman
+  source: Unsplash
 ---
 
 "AI가 일을 도와준다는데, 막상 열어 보면 뭘 물어봐야 할지 모르겠다." 직장인에게 가장 많이 듣는 이야기입니다. ChatGPT와 Claude는 둘 다 무료로 시작할 수 있고, 회의록 정리, 보고서 초안, 이메일 작성처럼 매일 하는 일에서 바로 시간을 줄여 줍니다. 이 글은 처음 쓰는 분 눈높이에 맞춰 **어떤 요금제로 시작할지, 어떻게 물어봐야 하는지, 실제로 어떤 결과가 나오는지**를 순서대로 정리했습니다.
+
+![사무실에서 노트북으로 일하며 머리를 짚고 있는 직장인](https://images.unsplash.com/photo-1758874383524-5a22fc2190d2?w=1200&q=80&auto=format&fit=crop)
+*사진: [Vitaly Gariev](https://unsplash.com/@silverkblack?utm_source=blogmaker&utm_medium=referral) / [Unsplash](https://unsplash.com/?utm_source=blogmaker&utm_medium=referral)*
 
 ## ChatGPT와 Claude, 무엇이 다를까
 
@@ -54,6 +66,9 @@ AI는 질문이 구체적일수록 결과가 좋아집니다. 아래 네 가지�
 좋은 예: `너는 기획팀 과장이야. 아래 메모를 팀장님께 올릴 1페이지 보고서로 정리해 줘. 요약 3줄, 현황, 문제점, 제안 순서로 쓰고, 숫자는 표로 정리해 줘.`
 
 ## 실전 예시 1: 회의록 정리
+
+![노트북과 노트를 펼쳐 놓고 회의하는 세 사람](https://images.unsplash.com/photo-1681993301317-2778fd518d4f?w=1200&q=80&auto=format&fit=crop)
+*사진: [Derek Coleman](https://unsplash.com/@derektuff?utm_source=blogmaker&utm_medium=referral) / [Unsplash](https://unsplash.com/?utm_source=blogmaker&utm_medium=referral)*
 
 회의 중에 대충 적은 메모를 붙여 넣으면 깔끔한 회의록으로 바꿔 줍니다.
 

@@ -14,7 +14,7 @@ topic: How to use ChatGPT and Claude to automate repetitive office tasks
 language: en
 created: '2026-12-14'
 model: claude-opus-5-5
-status: uploaded_draft
+status: needs_update
 source: topics-file
 sources:
 - https://costgoat.com/pricing/chatgpt
@@ -24,9 +24,21 @@ sources:
 post_id: '1560339442960665818'
 post_url: https://dreaming-santiago.blogspot.com/
 uploaded_at: '2026-12-14T10:23:04+00:00'
+images:
+- url: https://images.unsplash.com/photo-1758874383524-5a22fc2190d2
+  page: https://unsplash.com/photos/man-working-on-a-laptop-in-a-colorful-office-Z69_if4F1L4
+  author: Vitaly Gariev
+  source: Unsplash
+- url: https://images.unsplash.com/photo-1633431302384-94c9ea026f9d
+  page: https://unsplash.com/photos/a-group-of-people-sitting-around-a-table-with-a-laptop-xyRq7HTrH_4
+  author: Zest Tea
+  source: Unsplash
 ---
 
 Every office job has them: the weekly status update, the meeting notes nobody wants to write, the same customer question answered for the fifteenth time. These tasks aren't hard, but they eat hours. AI assistants like ChatGPT and Claude are very good at exactly this kind of work, and you don't need any technical background to start. This guide walks you through picking a plan, writing prompts that actually work, and three real examples you can copy and use today.
+
+![A tired office worker typing on a laptop in a colorful office](https://images.unsplash.com/photo-1758874383524-5a22fc2190d2?w=1200&q=80&auto=format&fit=crop)
+*Photo by [Vitaly Gariev](https://unsplash.com/@silverkblack?utm_source=blogmaker&utm_medium=referral) on [Unsplash](https://unsplash.com/?utm_source=blogmaker&utm_medium=referral)*
 
 ## What "Automating" Means Here
 
@@ -99,6 +111,9 @@ My notes:
 ```
 
 ## Example 2: Meeting Notes to Action Items
+
+![A group of coworkers meeting around a table with a laptop](https://images.unsplash.com/photo-1633431302384-94c9ea026f9d?w=1200&q=80&auto=format&fit=crop)
+*Photo by [Zest Tea](https://unsplash.com/@zesttea?utm_source=blogmaker&utm_medium=referral) on [Unsplash](https://unsplash.com/?utm_source=blogmaker&utm_medium=referral)*
 
 **Before:** After a meeting, you reread messy notes and try to remember who agreed to what.
 
