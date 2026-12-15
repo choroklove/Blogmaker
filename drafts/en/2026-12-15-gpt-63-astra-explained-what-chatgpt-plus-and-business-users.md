@@ -1,22 +1,32 @@
 ---
-title: "GPT-6.3 Astra Explained: What ChatGPT Plus and Business Users Actually Get"
-description: "OpenAI's GPT-6.3 Astra rolled out Dec 11. Here's who gets it, where to find it (hint: Work and Codex, not regular chat), the new 3x usage, video and audio analysis, and how to use it safely at work."
-labels: [ChatGPT, GPT-6.3 Astra, OpenAI, AI tools, productivity]
+title: 'GPT-6.3 Astra Explained: What ChatGPT Plus and Business Users Actually Get'
+description: 'OpenAI''s GPT-6.3 Astra rolled out Dec 11. Here''s who gets it, where
+  to find it (hint: Work and Codex, not regular chat), the new 3x usage, video and
+  audio analysis, and how to use it safely at work.'
+labels:
+- ChatGPT
+- GPT-6.3 Astra
+- OpenAI
+- AI tools
+- productivity
 topic: GPT-6.3 Astra
 language: en
 created: '2026-12-15'
 model: claude-opus-5-5
-status: draft
+status: uploaded_draft
 source: google-trends
 sources:
-  - https://9to5mac.com/2026/12/11/openai-gpt-6-3-astra-announcement/
-  - https://notebookcheck.net/GPT-6-3-Astra-in-ChatGPT-Plus-3x-the-usage-but-only-in-Work.1475738.0.html
-  - https://www.buildfastwithai.com/blogs/ai-news-this-week-december-13-2026
+- https://9to5mac.com/2026/12/11/openai-gpt-6-3-astra-announcement/
+- https://notebookcheck.net/GPT-6-3-Astra-in-ChatGPT-Plus-3x-the-usage-but-only-in-Work.1475738.0.html
+- https://www.buildfastwithai.com/blogs/ai-news-this-week-december-13-2026
 images:
-  - url: https://images.unsplash.com/photo-1724985284026-dd2451e4857a
-    page: https://unsplash.com/photos/a-person-writing-on-a-notebook-with-a-laptop-in-the-background-0KT9gxj_BdM
-    author: Светлана Химочка
-    source: Unsplash
+- url: https://images.unsplash.com/photo-1724985284026-dd2451e4857a
+  page: https://unsplash.com/photos/a-person-writing-on-a-notebook-with-a-laptop-in-the-background-0KT9gxj_BdM
+  author: Светлана Химочка
+  source: Unsplash
+post_id: '1495228374119917085'
+post_url: https://dreaming-santiago.blogspot.com/
+uploaded_at: '2026-12-15T00:07:40+00:00'
 ---
 
 OpenAI began rolling out GPT-6.3 Astra on December 11, calling it its new flagship model for the hardest work. If you pay for ChatGPT, you've probably seen the headlines about three times more usage and a model that can work on one task for hours. But many people opened ChatGPT, looked for it in their regular chat, and couldn't find it. Here's a plain-English breakdown of who gets GPT-6.3 Astra, where it lives, and what it's actually useful for at work.

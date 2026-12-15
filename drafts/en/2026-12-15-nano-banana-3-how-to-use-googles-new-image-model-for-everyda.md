@@ -1,22 +1,32 @@
 ---
-title: "Nano Banana 3: How to Use Google's New Image Model for Everyday Work Visuals"
-description: "Google's Nano Banana 3 adds object-level edits, layers, transparent backgrounds, and hex-code colors. Here's what's free, what needs a paid plan, and step-by-step prompts for slides, icons, and social graphics."
-labels: [Nano Banana 3, Gemini, AI images, productivity, Google]
+title: 'Nano Banana 3: How to Use Google''s New Image Model for Everyday Work Visuals'
+description: Google's Nano Banana 3 adds object-level edits, layers, transparent backgrounds,
+  and hex-code colors. Here's what's free, what needs a paid plan, and step-by-step
+  prompts for slides, icons, and social graphics.
+labels:
+- Nano Banana 3
+- Gemini
+- AI images
+- productivity
+- Google
 topic: Nano Banana 3
 language: en
 created: '2026-12-15'
 model: claude-opus-5-5
-status: draft
+status: uploaded_draft
 source: google-trends
 sources:
-  - https://9to5google.com/2026/12/08/nano-banana-3-launch/
-  - https://www.digitaltrends.com/computing/geminis-nano-banana-3-is-here-with-precise-object-edits-image-layers-and-transparent-backgrounds/
-  - https://www.buildfastwithai.com/blogs/ai-news-this-week-december-13-2026
+- https://9to5google.com/2026/12/08/nano-banana-3-launch/
+- https://www.digitaltrends.com/computing/geminis-nano-banana-3-is-here-with-precise-object-edits-image-layers-and-transparent-backgrounds/
+- https://www.buildfastwithai.com/blogs/ai-news-this-week-december-13-2026
 images:
-  - url: https://images.unsplash.com/photo-1791197738079-d25b54cd42dc
-    page: https://unsplash.com/photos/laptop-with-photo-editing-workspace-K8LBiiWuoA8
-    author: Rodrigo Rodrigues | WOLF Λ R T
-    source: Unsplash
+- url: https://images.unsplash.com/photo-1791197738079-d25b54cd42dc
+  page: https://unsplash.com/photos/laptop-with-photo-editing-workspace-K8LBiiWuoA8
+  author: Rodrigo Rodrigues | WOLF Λ R T
+  source: Unsplash
+post_id: '1613954058332864451'
+post_url: https://dreaming-santiago.blogspot.com/
+uploaded_at: '2026-12-15T00:08:01+00:00'
 ---
 
 Google started rolling out Nano Banana 3, the newest version of its Gemini image model, on December 8, and it quickly became one of the most talked-about AI launches of the week. Earlier AI image tools were fun but frustrating for real work: ask for one small change and the whole picture shifted. Nano Banana 3 is built around control: edit one object, split an image into layers, set exact brand colors, and export transparent icons. Here's what it can do, what's free, and how to use it for the visuals you actually need at work.

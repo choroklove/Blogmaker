@@ -1,24 +1,34 @@
 ---
-title: "무료 AI vs 유료 AI, 직장인에게 뭐가 필요할까? ChatGPT·Gemini·Claude 요금 비교 (2026년 12월 기준)"
-description: "ChatGPT, Gemini, Claude의 무료 버전과 유료 요금제를 직장인 관점에서 비교했습니다. 월 요금표, 무료로 충분한 경우와 유료가 필요한 경우, 결제 전 확인할 점을 정리했습니다."
-labels: [AI 요금제, ChatGPT, Gemini, Claude, 직장인, 생산성]
-topic: "무료 AI 도구 vs 유료 AI 도구, 직장인에게 뭐가 필요할까"
+title: 무료 AI vs 유료 AI, 직장인에게 뭐가 필요할까? ChatGPT·Gemini·Claude 요금 비교 (2026년 12월 기준)
+description: ChatGPT, Gemini, Claude의 무료 버전과 유료 요금제를 직장인 관점에서 비교했습니다. 월 요금표, 무료로 충분한
+  경우와 유료가 필요한 경우, 결제 전 확인할 점을 정리했습니다.
+labels:
+- AI 요금제
+- ChatGPT
+- Gemini
+- Claude
+- 직장인
+- 생산성
+topic: 무료 AI 도구 vs 유료 AI 도구, 직장인에게 뭐가 필요할까
 language: ko
 created: '2026-12-15'
 model: claude-opus-5-5
-status: draft
+status: uploaded_draft
 source: topics-file
 sources:
-  - https://wikidocs.net/blog/@wondergrid/33883/
-  - https://www.businessinsider.jp/article/2612-how-much-did-major-generative-ai-service-fees/
-  - https://www.eweek.com/news/ai-pricing-cheat-sheet-2026/
-  - https://9to5google.com/2026/12/08/nano-banana-3-launch/
-  - https://www.digitaltoday.co.kr/en/view/137078/gemini-tops-google-searches-in-south-korea-this-year-world-cup-second
+- https://wikidocs.net/blog/@wondergrid/33883/
+- https://www.businessinsider.jp/article/2612-how-much-did-major-generative-ai-service-fees/
+- https://www.eweek.com/news/ai-pricing-cheat-sheet-2026/
+- https://9to5google.com/2026/12/08/nano-banana-3-launch/
+- https://www.digitaltoday.co.kr/en/view/137078/gemini-tops-google-searches-in-south-korea-this-year-world-cup-second
 images:
-  - url: https://images.unsplash.com/photo-1762427907123-c7ab022a5de7
-    page: https://unsplash.com/photos/desk-with-papers-glasses-calculator-and-office-supplies-sW02MHv37yk
-    author: Cht Gsml
-    source: Unsplash
+- url: https://images.unsplash.com/photo-1762427907123-c7ab022a5de7
+  page: https://unsplash.com/photos/desk-with-papers-glasses-calculator-and-office-supplies-sW02MHv37yk
+  author: Cht Gsml
+  source: Unsplash
+post_id: '7781183922788869075'
+post_url: https://beyondthesantiago.blogspot.com/
+uploaded_at: '2026-12-15T00:07:18+00:00'
 ---
 
 올해 한국 구글 검색어 순위에서 1위를 차지한 단어는 'Gemini'였습니다. 'Gemini 무료' 같은 검색어도 함께 많이 찾았다고 하죠. 그만큼 AI를 업무에 쓰는 사람이 늘었고, 동시에 "유료로 결제해야 하나?"라는 고민도 늘었습니다. 월 2~3만 원이면 적은 돈이 아니니까요. ChatGPT, Gemini, Claude의 무료 버전과 유료 요금제를 직장인 관점에서 비교해 봤습니다.
