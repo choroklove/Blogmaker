@@ -31,6 +31,8 @@ scripts/
 3. 고른 주제와 선정 이유를 구글 드라이브 문서로 저장합니다.
 4. 주제마다 기사로 사실을 확인한 뒤 글을 써서 `drafts/` 에 넣고, GitHub 에 PR 을 엽니다.
 5. Kim 님이 PR 을 병합하면 GitHub Actions 가 `status: draft` 글을 Blogger 에 **임시저장**으로 올리고, 상태를 `uploaded_draft` 로 바꿉니다.
+   한 번에 블로그마다 1편씩 올리고, 나머지는 한국 시간 오전 10시·오후 2시·6시·10시 예약 실행에 나눠 올립니다.
+   3번 실패한 글은 `status: upload_failed` 로 바뀌고 더 시도하지 않습니다(머리말 `upload_error` 에 이유가 적힙니다). 다시 시도하려면 `status: draft` 로 되돌리고 `upload_attempts` 줄을 지우세요.
 6. Blogger 관리 화면에서 글을 읽고, 필요하면 고친 뒤 **게시**를 누릅니다.
 
 ---
