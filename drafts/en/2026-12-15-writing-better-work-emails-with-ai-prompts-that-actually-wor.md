@@ -1,5 +1,5 @@
 ---
-title: "Writing Better Work Emails with AI: Prompts That Actually Work (With Before/After Examples)"
+title: "Writing Better Work Emails with AI: Prompts That Actually Work"
 description: "Stop getting generic AI emails. Copy-ready prompts for requests, follow-ups, declines, and apologies, with before/after examples, a pre-send checklist, and what never to paste into an AI tool."
 labels: [AI writing, email, ChatGPT, productivity, prompts]
 topic: "Writing better work emails with AI: prompts that actually work"
@@ -59,8 +59,8 @@ Include a subject line.
 ```
 
 **Result**
-> Subject: Q1 regional numbers by Thu 12/18?
->
+*Suggested subject line: Q1 regional numbers by Thursday*
+
 > Hi Sarah, our leadership review got moved up a week, so I need the Q1 regional numbers a bit sooner than planned. Could you send these by end of day Thursday, Dec 18?
 > - Revenue by region
 > - Units sold
@@ -125,7 +125,7 @@ Apologize directly in the first sentence. No "if this caused any inconvenience."
 State the cause in one factual sentence with no excuses.
 Fix: the report is attached now.
 Prevention: we've added a shared delivery calendar.
-End with my direct line: (555) 010-0000.
+End with my direct phone number.
 ```
 
 The structure that rebuilds trust is simple: apology, cause, fix, prevention, contact. Asking the AI to drop conditional phrasing ("if this caused…") keeps the apology from sounding defensive.
