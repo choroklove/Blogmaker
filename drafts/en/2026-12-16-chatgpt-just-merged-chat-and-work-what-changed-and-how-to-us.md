@@ -1,7 +1,14 @@
 ---
-title: "ChatGPT Just Merged Chat and Work: What Changed and How to Use It"
-description: "OpenAI folded ChatGPT's Work tab into the main chat on Dec 14, 2026, and ChatGPT and Codex now share one usage allowance. Here's what changed, who gets it, and how to get real work done with it."
-labels: [ChatGPT, AI tools, productivity, OpenAI, workflow]
+title: 'ChatGPT Just Merged Chat and Work: What Changed and How to Use It'
+description: OpenAI folded ChatGPT's Work tab into the main chat on Dec 14, 2026,
+  and ChatGPT and Codex now share one usage allowance. Here's what changed, who gets
+  it, and how to get real work done with it.
+labels:
+- ChatGPT
+- AI tools
+- productivity
+- OpenAI
+- workflow
 topic: ChatGPT Chat and Work merge
 language: en
 created: '2026-12-16'
@@ -9,18 +16,21 @@ model: claude-opus-5-5
 status: draft
 source: google-trends
 sources:
-  - https://openai.com/index/chatgpt-for-your-most-ambitious-work/
-  - https://www.digitaltrends.com/computing/openai-merges-chat-and-work-in-chatgpt/
-  - https://arrow-ai.us/blog/ai-news-december-2026
+- https://openai.com/index/chatgpt-for-your-most-ambitious-work/
+- https://www.digitaltrends.com/computing/openai-merges-chat-and-work-in-chatgpt/
+- https://arrow-ai.us/blog/ai-news-december-2026
 images:
-  - url: https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d
-    page: https://unsplash.com/photos/npxXWgQ33ZQ
-    author: Glenn Carstens-Peters
-    source: Unsplash
-  - url: https://images.unsplash.com/photo-1508780709619-79562169bc64
-    page: https://unsplash.com/photos/vZJdYl5JVXY
-    author: Kaitlyn Baker
-    source: Unsplash
+- url: https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d
+  page: https://unsplash.com/photos/npxXWgQ33ZQ
+  author: Glenn Carstens-Peters
+  source: Unsplash
+- url: https://images.unsplash.com/photo-1508780709619-79562169bc64
+  page: https://unsplash.com/photos/vZJdYl5JVXY
+  author: Kaitlyn Baker
+  source: Unsplash
+upload_attempts: 1
+upload_error: 'Blogger 요청 실패 (403): PERMISSION_DENIED The caller does not have permission'
+last_attempt_at: '2026-12-16T00:39:21+00:00'
 ---
 
 If you opened ChatGPT this week and noticed the Work tab was gone, nothing is broken. On December 14, 2026, OpenAI folded its agent-style "Work" features into the main ChatGPT conversation, so you can chat and hand off real tasks in the same place. At the same time, ChatGPT and Codex moved to one shared usage allowance. Here's a plain-English rundown of what changed, who gets it, and how to actually use it at work.
