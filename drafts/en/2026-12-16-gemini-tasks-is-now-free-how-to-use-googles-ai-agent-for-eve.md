@@ -1,26 +1,34 @@
 ---
-title: "Gemini Tasks Is Now Free: How to Use Google's AI Agent for Everyday Work"
-description: "Google made Gemini Tasks, its background AI agent, free for regular Gemini users. Here's how to switch it on, what it can do, the US-only extras, safety controls, and practical prompts to try."
-labels: [Google Gemini, AI agents, productivity, AI tools, automation]
+title: 'Gemini Tasks Is Now Free: How to Use Google''s AI Agent for Everyday Work'
+description: Google made Gemini Tasks, its background AI agent, free for regular Gemini
+  users. Here's how to switch it on, what it can do, the US-only extras, safety controls,
+  and practical prompts to try.
+labels:
+- Google Gemini
+- AI agents
+- productivity
+- AI tools
+- automation
 topic: Gemini Tasks free
 language: en
 created: '2026-12-16'
 model: claude-opus-5-5
-status: draft
+status: emailed
 source: google-trends
 sources:
-  - https://www.androidcentral.com/apps-software/ai/google-just-made-its-best-gemini-agent-free-heres-where-you-can-get-it
-  - https://www.techrepublic.com/article/news-google-gemini-tasks-free-six-countries/
-  - https://www.androidheadlines.com/2026/12/google-gemini-tasks-free-expansion-190-countries.html
+- https://www.androidcentral.com/apps-software/ai/google-just-made-its-best-gemini-agent-free-heres-where-you-can-get-it
+- https://www.techrepublic.com/article/news-google-gemini-tasks-free-six-countries/
+- https://www.androidheadlines.com/2026/12/google-gemini-tasks-free-expansion-190-countries.html
 images:
-  - url: https://images.unsplash.com/photo-1632200011588-7c252c8c8fbf
-    page: https://unsplash.com/photos/a-phone-with-a-calendar-on-the-screen-EVeABQ2Rjf8
-    author: Behnam Norouzi
-    source: Unsplash
-  - url: https://images.unsplash.com/photo-1584472666879-7d92db132958
-    page: https://unsplash.com/photos/white-red-and-blue-calendar-yo5wIVapll0
-    author: Christine Sandu
-    source: Unsplash
+- url: https://images.unsplash.com/photo-1632200011588-7c252c8c8fbf
+  page: https://unsplash.com/photos/a-phone-with-a-calendar-on-the-screen-EVeABQ2Rjf8
+  author: Behnam Norouzi
+  source: Unsplash
+- url: https://images.unsplash.com/photo-1584472666879-7d92db132958
+  page: https://unsplash.com/photos/white-red-and-blue-calendar-yo5wIVapll0
+  author: Christine Sandu
+  source: Unsplash
+uploaded_at: '2026-12-16T01:57:59+00:00'
 ---
 
 Google's most capable Gemini agent used to sit behind a paid plan. Not anymore. Gemini Tasks, the mode that works through multi-step jobs in the background, is now free for regular Gemini users in most of the world. If you've been curious about AI agents but didn't want another subscription, this is the easiest way to try one. Here's what it is, how to turn it on, and how to get useful work out of it.
