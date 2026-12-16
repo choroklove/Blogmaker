@@ -103,6 +103,16 @@ GitHub 저장소 → **Settings → Secrets and variables → Actions → New re
 
 ---
 
+### (선택) API 가 막힐 때: 이메일로 게시
+
+Blogger API 가 새 글 만들기를 `403 PERMISSION_DENIED` 로 거절하면, 아래 값이 있을 때 자동으로 Blogger 의 '이메일로 게시'(Mail2Blogger) 로 대신 보냅니다.
+
+1. Blogger → 블로그 선택 → **설정 → 이메일 → 이메일을 사용하여 게시**에서 비밀 주소를 만들고, **이메일을 임시 저장 게시물로 저장**을 고릅니다. 한국어·영어 블로그 각각 합니다.
+2. 메일을 보낼 Gmail 계정에서 2단계 인증을 켜고 **앱 비밀번호**를 만듭니다 (Google 계정 → 보안 → 앱 비밀번호).
+3. GitHub Secrets 에 4개를 추가합니다: `SMTP_USER`(Gmail 주소), `SMTP_PASSWORD`(앱 비밀번호), `MAIL2BLOGGER_KO`, `MAIL2BLOGGER_EN`(1번의 비밀 주소).
+
+메일로 보낸 글은 `status: emailed` 로 기록되고 다시 보내지 않습니다. 글 ID 를 알 수 없고 **라벨이 붙지 않으니**, Blogger 에서 라벨을 붙인 뒤 게시하세요. 비밀 주소를 아는 사람은 누구나 글을 올릴 수 있으니 외부에 알리지 마세요.
+
 ## 매일 할 일
 
 1. 아침에 Claude 가 연 PR 과 구글 드라이브의 주제 목록을 훑어보고, 괜찮으면 PR 을 **병합**합니다. 빼고 싶은 글은 PR 에서 해당 파일을 지우면 됩니다.
