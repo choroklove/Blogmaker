@@ -37,6 +37,11 @@ jobs:
       GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
       BLOGGER_BLOG_ID_KO: ${{ secrets.BLOGGER_BLOG_ID_KO }}
       BLOGGER_BLOG_ID_EN: ${{ secrets.BLOGGER_BLOG_ID_EN }}
+      # (선택) API 가 403 으로 막힐 때 '이메일로 게시'로 보내기 위한 값
+      SMTP_USER: ${{ secrets.SMTP_USER }}
+      SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+      MAIL2BLOGGER_KO: ${{ secrets.MAIL2BLOGGER_KO }}
+      MAIL2BLOGGER_EN: ${{ secrets.MAIL2BLOGGER_EN }}
       # 수동 실행 값 > 저장소 변수(Settings → Variables) PUBLISH_MODE > 기본값 draft
       PUBLISH_MODE: ${{ inputs.publish_mode || vars.PUBLISH_MODE || 'draft' }}
       BLOGS: ${{ inputs.blogs || vars.BLOGS || 'ko en' }}

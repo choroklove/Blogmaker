@@ -117,17 +117,22 @@ def main() -> int:
             failed += 1
             continue
         now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
-        d.meta.update(
-            status="uploaded_draft" if result.is_draft else "published",
-            post_id=result.post_id,
-            post_url=result.url or d.meta.get("post_url", ""),
-        )
+        if result.via == "email":
+            # 메일로 보낸 글은 Blogger 글 ID 를 알 수 없어서 status: emailed 로만 기록합니다(다시 보내지 않음).
+            d.meta["status"] = "emailed"
+        else:
+            d.meta.update(
+                status="uploaded_draft" if result.is_draft else "published",
+                post_id=result.post_id,
+                post_url=result.url or d.meta.get("post_url", ""),
+            )
         d.meta["updated_at" if updating else "uploaded_at"] = now
         for key in ("upload_attempts", "upload_error", "last_attempt_at"):
             d.meta.pop(key, None)
         d.save()
         uploaded += 1
-        print(f"  ✓ {'Blogger 글 수정' if updating else mode}: {d.meta['title']} {result.url}")
+        label = "Blogger 글 수정" if updating else ("이메일로 게시" if result.via == "email" else mode)
+        print(f"  ✓ {label}: {d.meta['title']} {result.url}")
 
     # 일부만 실패하면 경고로만 남깁니다. 한 편도 못 올렸거나 포기한 글이 생기면 실행을 실패로 표시해서
     # "성공" 표시만 보고 글이 올라갔다고 오해하지 않게 합니다.

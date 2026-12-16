@@ -20,6 +20,10 @@ API_BASE = "https://www.googleapis.com/blogger/v3"
 RETRY_WAITS = (30, 90, 180)
 
 
+class PermissionDenied(RuntimeError):
+    """Blogger 가 403 으로 요청을 거절했을 때 (인증은 통과했지만 글 만들기가 막힌 경우 등)."""
+
+
 class RateLimited(RuntimeError):
     """Blogger 요청 한도(429)를 다시 시도해도 넘지 못했을 때. 남은 글은 다음 실행으로 미룹니다."""
 
@@ -41,13 +45,14 @@ def _error_message(resp: requests.Response) -> str:
 
 
 class BloggerPublisher(Publisher):
-    def __init__(self, blog_id: str):
+    def __init__(self, blog_id: str, cfg: dict | None = None):
         self.blog_id = blog_id
+        self.cfg = cfg or {}
         self._token: str | None = None
 
     @classmethod
     def from_config(cls, cfg: dict) -> "BloggerPublisher":
-        return cls(blog_id=_require_env(cfg["blog_id_env"]))
+        return cls(blog_id=_require_env(cfg["blog_id_env"]), cfg=cfg)
 
     def _access_token(self) -> str:
         if self._token is None:
@@ -89,15 +94,27 @@ class BloggerPublisher(Publisher):
             time.sleep(wait)
         if resp.status_code == 429:
             raise RateLimited(f"Blogger 요청 한도 초과 (429): {_error_message(resp)}")
+        if resp.status_code == 403:
+            raise PermissionDenied(f"Blogger 요청 실패 (403): {_error_message(resp)}")
         raise RuntimeError(f"Blogger 요청 실패 ({resp.status_code}): {_error_message(resp)}")
 
     def publish(self, *, title: str, html: str, labels: list[str], as_draft: bool) -> PublishResult:
-        data = self._send(
-            "POST",
-            f"{API_BASE}/blogs/{self.blog_id}/posts/",
-            params={"isDraft": "true" if as_draft else "false"},
-            body={"kind": "blogger#post", "title": title, "content": html, "labels": labels},
-        )
+        try:
+            data = self._send(
+                "POST",
+                f"{API_BASE}/blogs/{self.blog_id}/posts/",
+                params={"isDraft": "true" if as_draft else "false"},
+                body={"kind": "blogger#post", "title": title, "content": html, "labels": labels},
+            )
+        except PermissionDenied as exc:
+            # API 로 새 글 만들기가 막혔으면, 설정돼 있을 때 '이메일로 게시'로 대신 보냅니다.
+            from scripts.publishers import mail2blogger
+
+            if not mail2blogger.is_configured(self.cfg):
+                raise
+            print(f"    {exc} → 이메일로 게시합니다.")
+            mail2blogger.send_post(self.cfg, title=title, html=html)
+            return PublishResult(post_id="", url="", is_draft=as_draft, via="email")
         return PublishResult(post_id=data["id"], url=data.get("url", ""), is_draft=as_draft)
 
     def update(self, *, post_id: str, title: str, html: str, labels: list[str]) -> PublishResult:

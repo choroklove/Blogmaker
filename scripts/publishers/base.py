@@ -10,6 +10,7 @@ class PublishResult:
     post_id: str
     url: str
     is_draft: bool
+    via: str = "api"  # "api" 또는 "email" (이메일로 보낸 글은 post_id 가 없습니다)
 
 
 class Publisher(ABC):

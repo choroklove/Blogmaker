@@ -4,6 +4,7 @@ blogs:
   ko:
     language: ko
     blog_id_env: BLOGGER_BLOG_ID_KO
+    mail_to_env: MAIL2BLOGGER_KO   # (선택) API 가 막힐 때 쓸 Blogger '이메일로 게시' 비밀 주소
     drafts_dir: drafts/ko
     trends_geo: KR          # 구글 트렌드 국가
     posts_per_day: 3        # 하루에 쓸 글 수
@@ -13,6 +14,7 @@ blogs:
   en:
     language: en
     blog_id_env: BLOGGER_BLOG_ID_EN
+    mail_to_env: MAIL2BLOGGER_EN
     drafts_dir: drafts/en
     trends_geo: US
     posts_per_day: 3
