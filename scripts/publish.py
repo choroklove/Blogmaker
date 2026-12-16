@@ -37,6 +37,18 @@ def to_html(body_md: str) -> str:
     return html.replace("<img ", f"<img {IMG_STYLE} ")
 
 
+def _write_summary(title: str, labels: list) -> None:
+    """이메일로 보낸 글의 라벨을 GitHub Actions 실행 요약 화면에 표로 남깁니다."""
+    path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if not path:
+        return
+    first = not os.path.exists(path) or os.path.getsize(path) == 0
+    with open(path, "a", encoding="utf-8") as f:
+        if first:
+            f.write("### 이메일로 보낸 글: Blogger 에서 붙일 라벨\n\n| 제목 | 라벨 (복사해서 붙여 넣기) |\n|---|---|\n")
+        f.write(f"| {title} | {', '.join(str(x) for x in labels)} |\n")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--blog", required=True)
@@ -131,6 +143,8 @@ def main() -> int:
             d.meta.pop(key, None)
         d.save()
         uploaded += 1
+        if result.via == "email":
+            _write_summary(d.meta["title"], d.meta.get("labels", []))
         label = "Blogger 글 수정" if updating else ("이메일로 게시" if result.via == "email" else mode)
         print(f"  ✓ {label}: {d.meta['title']} {result.url}")
 

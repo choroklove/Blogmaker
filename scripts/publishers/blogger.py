@@ -114,6 +114,7 @@ class BloggerPublisher(Publisher):
                 raise
             print(f"    {exc} → 이메일로 게시합니다.")
             mail2blogger.send_post(self.cfg, title=title, html=html)
+            mail2blogger.send_label_note(self.cfg, title=title, labels=labels)
             return PublishResult(post_id="", url="", is_draft=as_draft, via="email")
         return PublishResult(post_id=data["id"], url=data.get("url", ""), is_draft=as_draft)
 
