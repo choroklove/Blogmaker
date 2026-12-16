@@ -30,6 +30,12 @@ def is_configured(cfg: dict) -> bool:
     return bool(mail_target(cfg) and os.environ.get("SMTP_USER") and os.environ.get("SMTP_PASSWORD"))
 
 
+def _send(msg: EmailMessage) -> None:
+    with smtplib.SMTP_SSL(SMTP_HOST, SMTP_PORT, timeout=60) as smtp:
+        smtp.login(os.environ["SMTP_USER"].strip(), os.environ["SMTP_PASSWORD"].strip())
+        smtp.send_message(msg)
+
+
 def send_post(cfg: dict, *, title: str, html: str) -> None:
     user = os.environ["SMTP_USER"].strip()
     msg = EmailMessage()
@@ -39,8 +45,31 @@ def send_post(cfg: dict, *, title: str, html: str) -> None:
     msg.set_content("이 메일은 HTML 로 작성되었습니다.")
     msg.add_alternative(html, subtype="html")
     try:
-        with smtplib.SMTP_SSL(SMTP_HOST, SMTP_PORT, timeout=60) as smtp:
-            smtp.login(user, os.environ["SMTP_PASSWORD"].strip())
-            smtp.send_message(msg)
+        _send(msg)
     except (smtplib.SMTPException, OSError) as exc:
         raise RuntimeError(f"이메일 게시 실패: {exc}") from exc
+
+
+def label_line(labels: list[str]) -> str:
+    """Blogger 라벨 입력란에 그대로 붙여 넣을 수 있는 한 줄 (쉼표로 구분)."""
+    return ", ".join(str(label) for label in labels)
+
+
+def send_label_note(cfg: dict, *, title: str, labels: list[str]) -> None:
+    """메일로 만든 글에는 라벨이 안 붙으므로, 붙일 라벨을 SMTP_USER 본인에게 메일로 알려 줍니다.
+    알림이 실패해도 글은 이미 보냈으니 경고만 남깁니다."""
+    user = os.environ["SMTP_USER"].strip()
+    msg = EmailMessage()
+    msg["Subject"] = f"[Blogmaker 라벨] {title}"
+    msg["From"] = user
+    msg["To"] = user
+    msg.set_content(
+        f"Blogger 임시저장에 들어간 글: {title}\n"
+        f"블로그: {cfg.get('language', '')}\n\n"
+        "아래 줄을 복사해서 Blogger 글 편집 화면의 '라벨'에 붙여 넣으세요.\n\n"
+        f"{label_line(labels)}\n"
+    )
+    try:
+        _send(msg)
+    except (smtplib.SMTPException, OSError) as exc:
+        print(f"::warning::라벨 알림 메일을 보내지 못했습니다 ({title}): {exc}")

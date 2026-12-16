@@ -111,7 +111,7 @@ Blogger API 가 새 글 만들기를 `403 PERMISSION_DENIED` 로 거절하면, �
 2. 메일을 보낼 Gmail 계정에서 2단계 인증을 켜고 **앱 비밀번호**를 만듭니다 (Google 계정 → 보안 → 앱 비밀번호).
 3. GitHub Secrets 에 4개를 추가합니다: `SMTP_USER`(Gmail 주소), `SMTP_PASSWORD`(앱 비밀번호), `MAIL2BLOGGER_KO`, `MAIL2BLOGGER_EN`(1번의 비밀 주소).
 
-메일로 보낸 글은 `status: emailed` 로 기록되고 다시 보내지 않습니다. 글 ID 를 알 수 없고 **라벨이 붙지 않으니**, Blogger 에서 라벨을 붙인 뒤 게시하세요. 비밀 주소를 아는 사람은 누구나 글을 올릴 수 있으니 외부에 알리지 마세요.
+메일로 보낸 글은 `status: emailed` 로 기록되고 다시 보내지 않습니다. 글 ID 를 알 수 없고 **라벨이 붙지 않습니다**. 대신 글마다 `SMTP_USER` 주소로 "[Blogmaker 라벨] 제목" 메일이 가고, Actions 실행 요약 화면에도 표로 나옵니다. 그 줄을 복사해 Blogger 의 라벨 칸에 붙여 넣으세요. 비밀 주소를 아는 사람은 누구나 글을 올릴 수 있으니 외부에 알리지 마세요.
 
 ## 매일 할 일
 
