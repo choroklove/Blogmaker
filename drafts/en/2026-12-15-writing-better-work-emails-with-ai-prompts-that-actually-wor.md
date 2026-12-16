@@ -1,22 +1,32 @@
 ---
-title: "Writing Better Work Emails with AI: Prompts That Actually Work"
-description: "Stop getting generic AI emails. Copy-ready prompts for requests, follow-ups, declines, and apologies, with before/after examples, a pre-send checklist, and what never to paste into an AI tool."
-labels: [AI writing, email, ChatGPT, productivity, prompts]
-topic: "Writing better work emails with AI: prompts that actually work"
+title: 'Writing Better Work Emails with AI: Prompts That Actually Work'
+description: Stop getting generic AI emails. Copy-ready prompts for requests, follow-ups,
+  declines, and apologies, with before/after examples, a pre-send checklist, and what
+  never to paste into an AI tool.
+labels:
+- AI writing
+- email
+- ChatGPT
+- productivity
+- prompts
+topic: 'Writing better work emails with AI: prompts that actually work'
 language: en
 created: '2026-12-15'
 model: claude-opus-5-5
 status: draft
 source: topics-file
 sources:
-  - https://www.eweek.com/news/ai-email-prompt-templates-professional-communication/
-  - https://wikidocs.net/384015
-  - https://www.salesforce.com/kr/blog/generative-ai-prompts/
+- https://www.eweek.com/news/ai-email-prompt-templates-professional-communication/
+- https://wikidocs.net/384015
+- https://www.salesforce.com/kr/blog/generative-ai-prompts/
 images:
-  - url: https://images.unsplash.com/photo-1565665550214-7a3a72c14c52
-    page: https://unsplash.com/photos/a-person-writing-on-a-piece-of-paper-next-to-a-laptop-El4Anw5Ue7g
-    author: Van Tay Media
-    source: Unsplash
+- url: https://images.unsplash.com/photo-1565665550214-7a3a72c14c52
+  page: https://unsplash.com/photos/a-person-writing-on-a-piece-of-paper-next-to-a-laptop-El4Anw5Ue7g
+  author: Van Tay Media
+  source: Unsplash
+upload_attempts: 1
+upload_error: 'Blogger 요청 실패 (403): PERMISSION_DENIED The caller does not have permission'
+last_attempt_at: '2026-12-16T00:02:52+00:00'
 ---
 
 Most people try AI for email once, type "write an email to my client about the delay," get back something that sounds like a corporate greeting card, and decide it's not worth it. The problem usually isn't the tool. It's the prompt. A vague prompt gets you a vague email, and a structured prompt gets you something you can send after a two-minute edit. Below are the prompts that consistently work, with before/after examples so you can see the difference.
