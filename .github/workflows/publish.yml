@@ -59,9 +59,12 @@ jobs:
             echo "::warning::Google 인증 시크릿이 아직 없어 업로드를 건너뜁니다. README 의 설정 단계를 확인하세요."
             exit 0
           fi
+          # 한 블로그가 실패해도 다음 블로그는 계속 올리고, 마지막에 실패 여부를 알립니다.
+          status=0
           for blog in $BLOGS; do
-            python -m scripts.publish --blog "$blog"
+            python -m scripts.publish --blog "$blog" || status=1
           done
+          exit $status
 
       - name: 업로드 상태를 저장소에 기록
         if: always()

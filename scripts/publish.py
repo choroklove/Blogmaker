@@ -73,6 +73,8 @@ def main() -> int:
 
     publisher = get_publisher(cfg)
     gave_up = 0
+    failed = 0
+    uploaded = 0
     for i, d in enumerate(targets):
         if i:
             time.sleep(args.delay)
@@ -112,6 +114,7 @@ def main() -> int:
                 print(f"::warning::{d.path.name}: 업로드 실패 ({attempts}/{MAX_ATTEMPTS}), 다음 실행에 다시 시도합니다. "
                       f"{d.meta['upload_error']}")
             d.save()
+            failed += 1
             continue
         now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
         d.meta.update(
@@ -123,10 +126,15 @@ def main() -> int:
         for key in ("upload_attempts", "upload_error", "last_attempt_at"):
             d.meta.pop(key, None)
         d.save()
+        uploaded += 1
         print(f"  ✓ {'Blogger 글 수정' if updating else mode}: {d.meta['title']} {result.url}")
 
-    # 한 번 실패는 경고로만 남기고, 끝내 포기한 글이 생겼을 때만 실행을 실패로 표시합니다.
-    return 1 if gave_up else 0
+    # 일부만 실패하면 경고로만 남깁니다. 한 편도 못 올렸거나 포기한 글이 생기면 실행을 실패로 표시해서
+    # "성공" 표시만 보고 글이 올라갔다고 오해하지 않게 합니다.
+    if gave_up or (failed and not uploaded):
+        print(f"::error::[{args.blog}] 이번 실행에서 글을 올리지 못했습니다. 위 경고의 Blogger 오류를 확인하세요.")
+        return 1
+    return 0
 
 
 if __name__ == "__main__":
