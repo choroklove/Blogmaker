@@ -31,6 +31,15 @@ def _require_env(name: str) -> str:
     return value
 
 
+def _error_message(resp: requests.Response) -> str:
+    """Google 오류 응답(JSON)에서 한 줄짜리 메시지만 꺼냅니다."""
+    try:
+        err = resp.json().get("error", {})
+        return f"{err.get('status', '')} {err.get('message', '')}".strip() or resp.text[:200]
+    except ValueError:
+        return resp.text[:200]
+
+
 class BloggerPublisher(Publisher):
     def __init__(self, blog_id: str):
         self.blog_id = blog_id
@@ -79,8 +88,8 @@ class BloggerPublisher(Publisher):
             print(f"    Blogger 응답 {resp.status_code}, {wait}초 뒤 다시 시도합니다 ({attempt + 1}/{len(RETRY_WAITS)})")
             time.sleep(wait)
         if resp.status_code == 429:
-            raise RateLimited(f"Blogger 요청 한도 초과 (429): {resp.text}")
-        raise RuntimeError(f"Blogger 요청 실패 ({resp.status_code}): {resp.text}")
+            raise RateLimited(f"Blogger 요청 한도 초과 (429): {_error_message(resp)}")
+        raise RuntimeError(f"Blogger 요청 실패 ({resp.status_code}): {_error_message(resp)}")
 
     def publish(self, *, title: str, html: str, labels: list[str], as_draft: bool) -> PublishResult:
         data = self._send(

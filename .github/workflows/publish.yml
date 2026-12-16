@@ -7,8 +7,9 @@ on:
     branches: [main]
     paths: ["drafts/**"]
   schedule:
-    # 놓친 글이 있으면 매일 한국 시간 오전 10시(UTC 01:00)에 다시 시도
-    - cron: "0 1 * * *"
+    # 한 번에 블로그마다 1편씩, 한국 시간 오전 10시·오후 2시·6시·10시에 나눠 올립니다.
+    # (Blogger 는 짧은 시간에 글이 몰리면 새 글을 막는 경우가 있습니다.)
+    - cron: "0 1,5,9,13 * * *"
   workflow_dispatch:
     inputs:
       blogs:

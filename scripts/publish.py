@@ -7,6 +7,11 @@
     python -m scripts.publish --blog ko
     python -m scripts.publish --blog en --limit 1
     python -m scripts.publish --blog ko --dry-run   # 실제로 올리지 않고 대상만 확인
+
+한 번 실행할 때 블로그마다 config/blogs.yaml 의 upload_per_run 개(기본 1개)만 올립니다.
+Blogger 는 짧은 시간에 글이 몰리면 새 글을 막는 경우가 있어, 하루 여러 번 나눠 올립니다.
+업로드가 MAX_ATTEMPTS 번 실패한 글은 status: upload_failed 로 바꾸고 더 시도하지 않습니다.
+(다시 시도하려면 status 를 draft 로 바꾸고 upload_attempts 를 지우세요.)
 """
 from __future__ import annotations
 
@@ -21,6 +26,8 @@ import markdown
 from scripts.common import ROOT, list_drafts, load_blog_config
 
 
+MAX_ATTEMPTS = 3
+
 IMG_STYLE = 'style="display:block;max-width:100%;height:auto;margin:1em auto;" loading="lazy"'
 
 
@@ -33,7 +40,8 @@ def to_html(body_md: str) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--blog", required=True)
-    parser.add_argument("--limit", type=int, default=0, help="이번에 올릴 최대 글 수 (0 = 전부)")
+    parser.add_argument("--limit", type=int, default=None,
+                        help="이번에 올릴 최대 글 수 (기본: blogs.yaml 의 upload_per_run, 0 = 전부)")
     parser.add_argument("--live", action="store_true", help="임시저장이 아니라 바로 공개 게시")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--delay", type=float, default=float(os.environ.get("UPLOAD_DELAY", "20")),
@@ -44,8 +52,11 @@ def main() -> int:
     cfg = load_blog_config(args.blog)
     # draft = 새로 올릴 글, needs_update = 이미 올린 글(post_id 있음)의 내용을 Blogger 에서 고칠 글
     targets = [d for d in list_drafts(ROOT / cfg["drafts_dir"]) if d.meta.get("status") in ("draft", "needs_update")]
-    if args.limit:
-        targets = targets[: args.limit]
+    # 실패한 적이 적은 글부터 올려서, 계속 막히는 글 하나가 다른 글을 가로막지 않게 합니다.
+    targets.sort(key=lambda d: int(d.meta.get("upload_attempts") or 0))
+    limit = args.limit if args.limit is not None else int(cfg.get("upload_per_run", 1))
+    if limit:
+        targets = targets[:limit]
     if not targets:
         print(f"[{args.blog}] 올릴 글이 없습니다 (status: draft 또는 needs_update 인 파일 없음).")
         return 0
@@ -61,7 +72,7 @@ def main() -> int:
     from scripts.publishers.blogger import RateLimited
 
     publisher = get_publisher(cfg)
-    failures = 0
+    gave_up = 0
     for i, d in enumerate(targets):
         if i:
             time.sleep(args.delay)
@@ -85,11 +96,22 @@ def main() -> int:
                 )
         except RateLimited as exc:
             left = len(targets) - i
-            print(f"  ! Blogger 요청 한도에 걸려 남은 {left}개 글은 다음 실행(매일 오전 10시)에 올립니다. {exc}", file=sys.stderr)
+            print(f"::warning::Blogger 요청 한도에 걸려 남은 {left}개 글은 다음 예약 실행에 올립니다. {exc}")
             break
         except RuntimeError as exc:
-            print(f"  ✗ {d.path.name}: {exc}", file=sys.stderr)
-            failures += 1
+            attempts = int(d.meta.get("upload_attempts") or 0) + 1
+            d.meta["upload_attempts"] = attempts
+            d.meta["upload_error"] = str(exc).splitlines()[0][:200]
+            d.meta["last_attempt_at"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+            if attempts >= MAX_ATTEMPTS:
+                d.meta["status"] = "upload_failed"
+                gave_up += 1
+                print(f"::error::{d.path.name}: {attempts}번 실패해서 자동 업로드를 멈춥니다. Blogger 에 직접 올리거나 "
+                      f"status 를 draft 로 되돌리세요. {d.meta['upload_error']}")
+            else:
+                print(f"::warning::{d.path.name}: 업로드 실패 ({attempts}/{MAX_ATTEMPTS}), 다음 실행에 다시 시도합니다. "
+                      f"{d.meta['upload_error']}")
+            d.save()
             continue
         now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
         d.meta.update(
@@ -98,10 +120,13 @@ def main() -> int:
             post_url=result.url or d.meta.get("post_url", ""),
         )
         d.meta["updated_at" if updating else "uploaded_at"] = now
+        for key in ("upload_attempts", "upload_error", "last_attempt_at"):
+            d.meta.pop(key, None)
         d.save()
         print(f"  ✓ {'Blogger 글 수정' if updating else mode}: {d.meta['title']} {result.url}")
 
-    return 1 if failures else 0
+    # 한 번 실패는 경고로만 남기고, 끝내 포기한 글이 생겼을 때만 실행을 실패로 표시합니다.
+    return 1 if gave_up else 0
 
 
 if __name__ == "__main__":
