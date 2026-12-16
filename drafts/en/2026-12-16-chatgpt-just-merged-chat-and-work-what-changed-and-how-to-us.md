@@ -13,7 +13,7 @@ topic: ChatGPT Chat and Work merge
 language: en
 created: '2026-12-16'
 model: claude-opus-5-5
-status: emailed
+status: draft
 source: google-trends
 sources:
 - https://openai.com/index/chatgpt-for-your-most-ambitious-work/
