@@ -1,26 +1,34 @@
 ---
-title: "Claude Duet Is Open to All Paid Plans: What the Proactive AI Agent Does"
-description: "Anthropic took Claude Duet out of research preview on Dec 10, 2026. Here's what the proactive agent does, who can use it, how approvals and limits work, and how to set it up so it actually helps."
-labels: [Claude, AI agents, productivity, Anthropic, AI tools]
+title: 'Claude Duet Is Open to All Paid Plans: What the Proactive AI Agent Does'
+description: Anthropic took Claude Duet out of research preview on Dec 10, 2026. Here's
+  what the proactive agent does, who can use it, how approvals and limits work, and
+  how to set it up so it actually helps.
+labels:
+- Claude
+- AI agents
+- productivity
+- Anthropic
+- AI tools
 topic: Claude Duet
 language: en
 created: '2026-12-16'
 model: claude-opus-5-5
-status: draft
+status: emailed
 source: google-trends
 sources:
-  - https://claude.com/changelog/claude-duet-out-of-research-preview
-  - https://www.unite.ai/anthropic-ends-claude-duet-research-preview-and-removes-waitlist/
-  - https://www.vktr.com/ai-platforms/claude-duet-anthropic-previews-an-ai-agent-that-messages-you-first/
+- https://claude.com/changelog/claude-duet-out-of-research-preview
+- https://www.unite.ai/anthropic-ends-claude-duet-research-preview-and-removes-waitlist/
+- https://www.vktr.com/ai-platforms/claude-duet-anthropic-previews-an-ai-agent-that-messages-you-first/
 images:
-  - url: https://images.unsplash.com/photo-1515378791036-0648a3ef77b2
-    page: https://unsplash.com/photos/Hcfwew744z4
-    author: Christin Hume
-    source: Unsplash
-  - url: https://images.unsplash.com/photo-1523705480679-b5d0cc17a656
-    page: https://unsplash.com/photos/date-organizer-clipboard-lUShu7PHIGA
-    author: Eco Warrior Princess
-    source: Unsplash
+- url: https://images.unsplash.com/photo-1515378791036-0648a3ef77b2
+  page: https://unsplash.com/photos/Hcfwew744z4
+  author: Christin Hume
+  source: Unsplash
+- url: https://images.unsplash.com/photo-1523705480679-b5d0cc17a656
+  page: https://unsplash.com/photos/date-organizer-clipboard-lUShu7PHIGA
+  author: Eco Warrior Princess
+  source: Unsplash
+uploaded_at: '2026-12-16T00:56:18+00:00'
 ---
 
 Most AI assistants wait for you to type something. Claude Duet works the other way around: it checks your email, calendar, and other connected tools on its own, flags what needs you, and gets started on the rest. On December 10, 2026, Anthropic took Duet out of research preview and dropped the waitlist. If you're on a paid Claude plan, here's what you're getting, how it handles permissions, and how to set it up so it saves time instead of adding noise.
