@@ -13,7 +13,7 @@ topic: ChatGPT Chat and Work merge
 language: en
 created: '2026-12-16'
 model: claude-opus-5-5
-status: draft
+status: emailed
 source: google-trends
 sources:
 - https://openai.com/index/chatgpt-for-your-most-ambitious-work/
@@ -28,9 +28,7 @@ images:
   page: https://unsplash.com/photos/vZJdYl5JVXY
   author: Kaitlyn Baker
   source: Unsplash
-upload_attempts: 1
-upload_error: 'Blogger 요청 실패 (403): PERMISSION_DENIED The caller does not have permission'
-last_attempt_at: '2026-12-16T00:39:21+00:00'
+uploaded_at: '2026-12-16T09:49:49+00:00'
 ---
 
 If you opened ChatGPT this week and noticed the Work tab was gone, nothing is broken. On December 14, 2026, OpenAI folded its agent-style "Work" features into the main ChatGPT conversation, so you can chat and hand off real tasks in the same place. At the same time, ChatGPT and Codex moved to one shared usage allowance. Here's a plain-English rundown of what changed, who gets it, and how to actually use it at work.
