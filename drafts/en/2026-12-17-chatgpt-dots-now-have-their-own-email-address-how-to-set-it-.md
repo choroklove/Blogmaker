@@ -1,25 +1,33 @@
 ---
-title: "ChatGPT Dots Now Have Their Own Email Address: How to Set It Up and Use It Safely at Work"
-description: "OpenAI gave ChatGPT dots their own @dotmail.com address. Here's who can use it, how to set it up, what to forward, how replies and auto-review work, and the privacy rules to set first."
-labels: [ChatGPT, AI agents, email productivity, workplace AI]
+title: 'ChatGPT Dots Now Have Their Own Email Address: How to Set It Up and Use It
+  Safely at Work'
+description: OpenAI gave ChatGPT dots their own @dotmail.com address. Here's who can
+  use it, how to set it up, what to forward, how replies and auto-review work, and
+  the privacy rules to set first.
+labels:
+- ChatGPT
+- AI agents
+- email productivity
+- workplace AI
 topic: ChatGPT dots email address
 language: en
 created: '2026-12-17'
 model: claude-opus-5-5
-status: draft
+status: emailed
 source: google-trends
 sources:
-  - https://www.macrumors.com/2026/12/08/chatgpt-dots-email-addresses/
-  - https://datanorth.ai/news/chatgpt-dots-own-email-address
+- https://www.macrumors.com/2026/12/08/chatgpt-dots-email-addresses/
+- https://datanorth.ai/news/chatgpt-dots-own-email-address
 images:
-  - url: https://images.unsplash.com/photo-1683117927786-f146451082fb
-    page: https://unsplash.com/photos/a-blue-button-with-a-white-envelope-on-it-HyyHIYz_l0A
-    author: Mariia Berezovsky
-    source: Unsplash
-  - url: https://images.unsplash.com/photo-1760349748488-bd2a7ef25ea0
-    page: https://unsplash.com/photos/hands-typing-on-a-smartphone-with-a-message-on-screen-SrgMu4Fvk7E
-    author: Chidera Faustina Okeke
-    source: Unsplash
+- url: https://images.unsplash.com/photo-1683117927786-f146451082fb
+  page: https://unsplash.com/photos/a-blue-button-with-a-white-envelope-on-it-HyyHIYz_l0A
+  author: Mariia Berezovsky
+  source: Unsplash
+- url: https://images.unsplash.com/photo-1760349748488-bd2a7ef25ea0
+  page: https://unsplash.com/photos/hands-typing-on-a-smartphone-with-a-message-on-screen-SrgMu4Fvk7E
+  author: Chidera Faustina Okeke
+  source: Unsplash
+uploaded_at: '2026-12-17T05:03:04+00:00'
 ---
 
 Most of us already live in our inboxes, so it makes sense that AI agents are moving in too. On December 8, OpenAI started giving ChatGPT dots, its always-on agents, their own email addresses. Instead of copying a thread into a chat window, you can forward it to your dot, CC it on a conversation, or email it a task. That's genuinely handy, but it also means an AI can now reply to people on your behalf. Here's how the feature works, who can use it today, and the guardrails worth setting before you start forwarding client emails.
