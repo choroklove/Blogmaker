@@ -62,6 +62,10 @@ def main() -> int:
 
     live = args.live or os.environ.get("PUBLISH_MODE", "draft").lower() == "live"
     cfg = load_blog_config(args.blog)
+    if cfg.get("upload_enabled", True) is False:
+        print(f"::notice::[{args.blog}] config/blogs.yaml 에서 upload_enabled: false 라서 업로드를 건너뜁니다. "
+              "Blogger 에 직접 붙여 넣으려면 python -m scripts.export_html --blog " + args.blog + " 를 쓰세요.")
+        return 0
     # draft = 새로 올릴 글, needs_update = 이미 올린 글(post_id 있음)의 내용을 Blogger 에서 고칠 글
     targets = [d for d in list_drafts(ROOT / cfg["drafts_dir"]) if d.meta.get("status") in ("draft", "needs_update")]
     # 실패한 적이 적은 글부터 올려서, 계속 막히는 글 하나가 다른 글을 가로막지 않게 합니다.
